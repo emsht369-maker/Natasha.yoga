@@ -1,0 +1,3879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natasha Collective — Luxury Yoga Retreats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     CSS CUSTOM PROPERTIES & RESET
+  ============================================================ */
+  :root {
+    --forest: #1a3c2e;
+    --forest-dark: #0e2219;
+    --forest-light: #2a5c46;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f0dfa0;
+    --ivory: #f5f0e8;
+    --ivory-dark: #ede5d4;
+    --charcoal: #1c1c1c;
+    --white: #ffffff;
+    --glass: rgba(255,255,255,0.08);
+    --glass-border: rgba(255,255,255,0.15);
+    --shadow: 0 20px 60px rgba(0,0,0,0.3);
+    --shadow-sm: 0 4px 20px rgba(0,0,0,0.15);
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Inter', sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --nav-height: 80px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; cursor: none; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--charcoal);
+    color: var(--ivory);
+    overflow-x: hidden;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  img { display: block; width: 100%; object-fit: cover; }
+  a { text-decoration: none; color: inherit; }
+  button { cursor: none; font-family: var(--font-sans); border: none; background: none; }
+  input, select, textarea { font-family: var(--font-sans); }
+  ul { list-style: none; }
+
+  /* ============================================================
+     CUSTOM CURSOR
+  ============================================================ */
+  #cursor {
+    position: fixed; top: 0; left: 0;
+    width: 14px; height: 14px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.3s var(--ease), height 0.3s var(--ease), background 0.3s;
+    mix-blend-mode: difference;
+  }
+  #cursor-ring {
+    position: fixed; top: 0; left: 0;
+    width: 40px; height: 40px;
+    border: 1.5px solid rgba(201,168,76,0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.15s var(--ease), width 0.4s var(--ease), height 0.4s var(--ease), border-color 0.3s;
+  }
+  body.cursor-hover #cursor { width: 8px; height: 8px; }
+  body.cursor-hover #cursor-ring { width: 60px; height: 60px; border-color: var(--gold); }
+
+  /* ============================================================
+     SPLASH SCREEN
+  ============================================================ */
+  #splash {
+    position: fixed; inset: 0;
+    background: var(--forest-dark);
+    z-index: 99990;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  }
+  #splash.hide { opacity: 0; transform: scale(1.05); pointer-events: none; }
+  .splash-logo {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--ivory);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: splashFadeIn 1s 0.3s var(--ease) forwards;
+  }
+  .splash-logo span { color: var(--gold); }
+  .splash-bar-track {
+    width: 200px; height: 1px;
+    background: rgba(255,255,255,0.15);
+    overflow: hidden;
+  }
+  .splash-bar {
+    height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    animation: loadBar 2s 0.5s var(--ease) forwards;
+  }
+  @keyframes loadBar { to { width: 100%; } }
+  @keyframes splashFadeIn { to { opacity: 1; } }
+
+  /* ============================================================
+     NAVBAR
+  ============================================================ */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--nav-height);
+    display: flex; align-items: center;
+    padding: 0 4rem;
+    z-index: 1000;
+    transition: background 0.4s var(--ease), backdrop-filter 0.4s, box-shadow 0.4s;
+  }
+  #navbar.scrolled {
+    background: rgba(14,34,25,0.92);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 1px 0 rgba(201,168,76,0.2), var(--shadow-sm);
+  }
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: var(--ivory);
+    flex: 1;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.8);
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s var(--ease);
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cart-btn {
+    position: relative;
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ivory);
+    transition: color 0.3s;
+  }
+  .nav-cart-btn:hover { color: var(--gold); }
+  .cart-badge {
+    position: absolute; top: 4px; right: 4px;
+    background: var(--gold); color: var(--forest-dark);
+    font-size: 0.6rem; font-weight: 700;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transform: scale(0);
+    transition: opacity 0.3s, transform 0.3s var(--ease);
+  }
+  .cart-badge.show { opacity: 1; transform: scale(1); }
+  .nav-cta {
+    padding: 0.55rem 1.4rem;
+    background: var(--gold);
+    color: var(--forest-dark);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px;
+    width: 28px;
+    cursor: none;
+  }
+  .hamburger span {
+    display: block; height: 1.5px;
+    background: var(--ivory);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  .mobile-menu {
+    display: none;
+    position: fixed; inset: 0;
+    background: var(--forest-dark);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--ivory);
+    letter-spacing: 0.1em;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* ============================================================
+     HERO SECTION
+  ============================================================ */
+  #hero {
+    position: relative;
+    height: 100vh; min-height: 700px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(135deg,
+        rgba(10,31,21,0.78) 0%,
+        rgba(26,60,46,0.58) 25%,
+        rgba(14,34,25,0.72) 50%,
+        rgba(31,46,26,0.62) 75%,
+        rgba(10,26,16,0.86) 100%),
+      url('jang.png');
+    background-size: cover;
+    background-position: center 38%;
+    background-repeat: no-repeat;
+    animation: heroBgShift 20s ease-in-out infinite alternate;
+  }
+  @keyframes heroBgShift {
+    0%   { filter: saturate(0.95) brightness(0.92); }
+    50%  { filter: saturate(1.05) brightness(1); }
+    100% { filter: saturate(1) brightness(0.96); }
+  }
+  .hero-grain {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .hero-vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
+  }
+  /* Floating orbs */
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.15;
+    animation: orbFloat linear infinite;
+  }
+  .orb-1 { width: 500px; height: 500px; background: var(--gold); top: -100px; right: -100px; animation-duration: 25s; }
+  .orb-2 { width: 350px; height: 350px; background: #3d7a5c; bottom: -50px; left: -50px; animation-duration: 30s; animation-delay: -10s; }
+  .orb-3 { width: 200px; height: 200px; background: var(--gold-light); top: 50%; left: 20%; animation-duration: 18s; animation-delay: -5s; }
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    25% { transform: translate(30px,-40px) scale(1.05); }
+    50% { transform: translate(-20px, 30px) scale(0.95); }
+    75% { transform: translate(40px, 20px) scale(1.02); }
+  }
+  /* Canvas petals */
+  #petals-canvas {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+  /* Yoga silhouette SVG */
+  .hero-silhouette {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 280px; opacity: 0.08;
+    animation: silhouetteFloat 8s ease-in-out infinite;
+  }
+  @keyframes silhouetteFloat {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-20px); }
+  }
+  .hero-content {
+    position: relative; z-index: 10;
+    max-width: 900px; padding: 0 2rem;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 1rem;
+    font-size: 0.7rem; letter-spacing: 0.4em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0; animation: heroFadeUp 1s 2.8s var(--ease) forwards;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-headline {
+    font-family: var(--font-serif);
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--ivory);
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    min-height: 2em;
+    opacity: 0; animation: heroFadeUp 1s 3s var(--ease) forwards;
+  }
+  .hero-headline em { color: var(--gold); font-style: italic; }
+  .hero-sub {
+    font-size: 1rem; font-weight: 300;
+    color: rgba(245,240,232,0.7);
+    letter-spacing: 0.05em;
+    max-width: 480px; margin: 0 auto 3rem;
+    opacity: 0; animation: heroFadeUp 1s 3.2s var(--ease) forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 1.2rem;
+    justify-content: center; flex-wrap: wrap;
+    opacity: 0; animation: heroFadeUp 1s 3.4s var(--ease) forwards;
+  }
+  .btn-primary {
+    padding: 1rem 2.5rem;
+    background: var(--gold);
+    color: var(--forest-dark);
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-100%);
+    transition: transform 0.4s var(--ease);
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary:hover { box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-outline {
+    padding: 1rem 2.5rem;
+    border: 1px solid rgba(245,240,232,0.4);
+    color: var(--ivory);
+    font-size: 0.78rem; font-weight: 400;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    border-radius: 2px;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold); background: rgba(201,168,76,0.1);
+    transform: translateY(-2px);
+  }
+  .scroll-arrow {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column;
+    align-items: center; gap: 0.5rem;
+    font-size: 0.6rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: rgba(245,240,232,0.5);
+    animation: scrollArrow 2s ease-in-out infinite;
+    opacity: 0; animation: heroFadeUp 1s 3.8s var(--ease) forwards, scrollArrow 2s 4.8s ease-in-out infinite;
+  }
+  .scroll-arrow-icon {
+    width: 24px; height: 36px;
+    border: 1px solid rgba(245,240,232,0.3);
+    border-radius: 12px;
+    position: relative; overflow: hidden;
+  }
+  .scroll-arrow-dot {
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+    animation: scrollDot 2s ease-in-out infinite;
+  }
+  @keyframes scrollDot {
+    0% { top: 6px; opacity: 1; }
+    100% { top: 22px; opacity: 0; }
+  }
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollArrow {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* Typing cursor */
+  .typed-cursor {
+    display: inline-block; width: 3px;
+    background: var(--gold);
+    animation: blink 0.7s ease-in-out infinite;
+    vertical-align: middle; margin-left: 4px;
+    height: 0.8em;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  /* ============================================================
+     SECTION SHARED
+  ============================================================ */
+  section { position: relative; overflow: hidden; }
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    font-size: 0.65rem; letter-spacing: 0.45em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .section-label::before { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--ivory);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+  .section-desc {
+    font-size: 1rem; font-weight: 300;
+    color: rgba(245,240,232,0.65);
+    max-width: 560px; line-height: 1.8;
+  }
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0; transform: translateY(50px);
+    transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  }
+  .reveal.revealed { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ============================================================
+     ABOUT SECTION
+  ============================================================ */
+  #about {
+    padding: 10rem 0;
+    background: var(--ivory);
+    color: var(--charcoal);
+  }
+  #about .section-label { color: var(--forest); }
+  #about .section-label::before { background: var(--forest); }
+  #about .section-title { color: var(--charcoal); }
+  #about .section-title em { color: var(--forest); }
+  #about .section-desc { color: rgba(28,28,28,0.65); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img {
+    width: 100%; height: 520px;
+    border-radius: 4px; overflow: hidden;
+    position: relative;
+  }
+  .about-img img {
+    height: 100%;
+    transition: transform 0.8s var(--ease);
+    transform-origin: center;
+  }
+  .about-img:hover img { transform: scale(1.04); }
+  .about-img-badge {
+    position: absolute; bottom: -2rem; right: -2rem;
+    background: var(--forest);
+    padding: 2rem;
+    min-width: 160px;
+    text-align: center;
+  }
+  .about-img-badge .badge-num {
+    font-family: var(--font-serif);
+    font-size: 3rem; font-weight: 300;
+    color: var(--gold); line-height: 1;
+  }
+  .about-img-badge .badge-label {
+    font-size: 0.65rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: rgba(245,240,232,0.7);
+    margin-top: 0.3rem;
+  }
+  .about-quote {
+    margin: 2.5rem 0;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--forest);
+    font-family: var(--font-serif);
+    font-size: 1.5rem; font-weight: 300;
+    font-style: italic; color: var(--forest);
+    line-height: 1.5;
+  }
+  .founder-card {
+    display: flex; align-items: center; gap: 1rem;
+    margin-top: 2.5rem;
+    padding: 1.2rem;
+    background: var(--ivory-dark);
+    border-radius: 4px;
+  }
+  .founder-avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    overflow: hidden; flex-shrink: 0; border: 2px solid var(--gold);
+  }
+  .founder-name {
+    font-family: var(--font-serif);
+    font-size: 1.1rem; font-weight: 500;
+    color: var(--charcoal);
+  }
+  .founder-creds {
+    font-size: 0.72rem; color: rgba(28,28,28,0.55);
+    letter-spacing: 0.1em;
+  }
+  /* Stats */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 0; margin-top: 5rem;
+    background: var(--forest);
+    border-radius: 4px; overflow: hidden;
+  }
+  .stat-item {
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--font-serif);
+    font-size: 3.2rem; font-weight: 300;
+    color: var(--gold); line-height: 1;
+  }
+  .stat-suffix { color: var(--gold-light); font-size: 2rem; }
+  .stat-label {
+    font-size: 0.68rem; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.6);
+    margin-top: 0.5rem;
+  }
+
+  /* ============================================================
+     RETREATS SECTION
+  ============================================================ */
+  #retreats {
+    padding: 10rem 0;
+    background: var(--charcoal);
+  }
+  .retreats-header {
+    text-align: center; margin-bottom: 5rem;
+  }
+  .packages-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1.5rem;
+  }
+  .package-card {
+    position: relative; border-radius: 8px; overflow: hidden;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    transition: transform 0.5s var(--ease), box-shadow 0.5s;
+    cursor: none;
+  }
+  .package-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.2);
+  }
+  .package-img {
+    height: 260px; overflow: hidden;
+    position: relative;
+  }
+  .package-img img {
+    height: 100%;
+    transition: transform 0.8s var(--ease);
+  }
+  .package-card:hover .package-img img { transform: scale(1.08); }
+  .package-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(14,34,25,0.9) 100%);
+  }
+  .package-tag {
+    position: absolute; top: 1.2rem; left: 1.2rem;
+    padding: 0.35rem 0.9rem;
+    background: var(--gold);
+    color: var(--forest-dark);
+    font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    border-radius: 2px;
+  }
+  .package-price {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    font-family: var(--font-serif);
+    font-size: 1.8rem; font-weight: 300;
+    color: var(--ivory);
+  }
+  .package-price small { font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(245,240,232,0.6); display: block; text-align: right; }
+  .package-body { padding: 1.8rem; }
+  .package-location {
+    font-size: 0.65rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .package-name {
+    font-family: var(--font-serif);
+    font-size: 1.6rem; font-weight: 300;
+    color: var(--ivory); margin-bottom: 0.3rem;
+  }
+  .package-duration {
+    font-size: 0.75rem; color: rgba(245,240,232,0.5);
+    margin-bottom: 1.2rem;
+  }
+  .package-includes {
+    margin-bottom: 1.5rem;
+  }
+  .package-includes li {
+    display: flex; align-items: center; gap: 0.7rem;
+    font-size: 0.8rem; color: rgba(245,240,232,0.75);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .package-includes li::before {
+    content: '✦'; color: var(--gold); font-size: 0.5rem; flex-shrink: 0;
+  }
+  .btn-book {
+    display: block; width: 100%;
+    padding: 0.9rem;
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    text-align: center;
+    border-radius: 2px;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .btn-book:hover {
+    background: var(--gold); color: var(--forest-dark);
+    border-color: var(--gold);
+  }
+
+  /* ============================================================
+     BOOKING MODAL
+  ============================================================ */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(12px);
+    z-index: 5000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.4s;
+    padding: 1rem;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: linear-gradient(145deg, #152c22, #0e2219);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    width: 100%; max-width: 620px;
+    max-height: 90vh; overflow-y: auto;
+    padding: 3rem;
+    transform: scale(0.92) translateY(20px);
+    transition: transform 0.5s var(--ease);
+    position: relative;
+  }
+  .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+  .modal-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(245,240,232,0.5);
+    font-size: 1.2rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    transition: color 0.3s, border-color 0.3s;
+    cursor: none;
+  }
+  .modal-close:hover { color: var(--ivory); border-color: rgba(255,255,255,0.3); }
+  .modal-title {
+    font-family: var(--font-serif);
+    font-size: 2rem; font-weight: 300; color: var(--ivory);
+    margin-bottom: 0.5rem;
+  }
+  .modal-sub { font-size: 0.8rem; color: rgba(245,240,232,0.5); margin-bottom: 2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block; font-size: 0.68rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(245,240,232,0.55);
+    margin-bottom: 0.5rem;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.8rem 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    color: var(--ivory); font-size: 0.9rem;
+    transition: border-color 0.3s, background 0.3s;
+ -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+  .form-group select option { background: #152c22; }
+  .form-error {
+    font-size: 0.7rem; color: #e06060; margin-top: 0.3rem; display: none;
+  }
+  .form-group.error .form-error { display: block; }
+  .form-group.error input, .form-group.error select { border-color: #e06060; }
+  .form-hint {
+    font-size: 0.72rem;
+    color: rgba(245,240,232,0.45);
+    margin-top: 0.45rem;
+    line-height: 1.5;
+  }
+  .file-input {
+    padding: 0.65rem 0.8rem !important;
+    cursor: none;
+  }
+  .file-input::file-selector-button {
+    margin-right: 0.8rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 4px;
+    background: rgba(201,168,76,0.12);
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: none;
+  }
+  .file-input::-webkit-file-upload-button {
+    margin-right: 0.8rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 4px;
+    background: rgba(201,168,76,0.12);
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: none;
+  }
+  .admin-image-preview {
+    margin-top: 0.9rem;
+    min-height: 180px;
+    border-radius: 8px;
+    border: 1px dashed rgba(201,168,76,0.28);
+    background: rgba(255,255,255,0.03);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .admin-image-preview.empty {
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .admin-image-preview span {
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.42);
+    letter-spacing: 0.04em;
+  }
+  .admin-image-preview img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  .admin-image-meta {
+    min-height: 1.1rem;
+    margin-top: 0.5rem;
+    font-size: 0.72rem;
+    color: rgba(245,240,232,0.5);
+  }
+  .upload-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+  }
+  .modal-divider {
+    border: none; border-top: 1px solid rgba(255,255,255,0.08);
+    margin: 1.5rem 0;
+  }
+  .modal-section-title {
+    font-size: 0.68rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .modal-section-title::after { content: ''; flex: 1; height: 1px; background: rgba(201,168,76,0.2); }
+  .price-display {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px; padding: 1rem 1.2rem;
+    display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 1.2rem;
+  }
+  .price-display .pd-label { font-size: 0.8rem; color: rgba(245,240,232,0.6); }
+  .price-display .pd-amount {
+    font-family: var(--font-serif);
+    font-size: 1.8rem; color: var(--gold);
+  }
+  .secured-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.68rem; color: rgba(245,240,232,0.5);
+    letter-spacing: 0.1em; margin-bottom: 1.2rem;
+  }
+  .secured-badge .lock-icon { color: var(--gold); }
+  .btn-submit {
+    width: 100%; padding: 1.1rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--forest-dark);
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    border-radius: 4px;
+    transition: opacity 0.3s, transform 0.2s;
+  }
+  .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+  /* Success screen */
+  .modal-success {
+    display: none; text-align: center; padding: 2rem 0;
+  }
+  .modal-success.show { display: block; }
+  .success-check {
+    width: 80px; height: 80px; margin: 0 auto 1.5rem;
+  }
+  .success-check circle {
+    fill: none; stroke: var(--gold);
+    stroke-width: 3;
+    stroke-dasharray: 226;
+    stroke-dashoffset: 226;
+    animation: drawCircle 0.6s var(--ease) forwards;
+  }
+  .success-check path {
+    fill: none; stroke: var(--gold);
+    stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: drawCheck 0.4s 0.5s var(--ease) forwards;
+  }
+  @keyframes drawCircle { to { stroke-dashoffset: 0; } }
+  @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+  .success-title {
+    font-family: var(--font-serif);
+    font-size: 2rem; color: var(--ivory);
+    margin-bottom: 0.5rem;
+  }
+  .success-sub { font-size: 0.85rem; color: rgba(245,240,232,0.6); line-height: 1.7; }
+  .confirmation-num {
+    display: inline-block; margin-top: 1.2rem;
+    padding: 0.5rem 1.5rem;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 4px;
+    font-family: var(--font-serif);
+    font-size: 1.1rem; color: var(--gold);
+    letter-spacing: 0.2em;
+  }
+
+  /* ============================================================
+     AUTH SECTION
+  ============================================================ */
+  #auth {
+    padding: 8rem 0;
+    background: linear-gradient(135deg, var(--forest-dark), #1a2a1c);
+  }
+  .auth-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .auth-text .section-desc { color: rgba(245,240,232,0.65); }
+  .auth-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 2.5rem;
+    backdrop-filter: blur(10px);
+  }
+  .auth-tabs {
+    display: flex; margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .auth-tab {
+    flex: 1; padding: 0.8rem;
+    text-align: center;
+    font-size: 0.75rem; letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+    cursor: none;
+    transform: translateY(1px);
+  }
+  .auth-tab.active { color: var(--gold); border-color: var(--gold); }
+  .auth-form { display: none; }
+  .auth-form.active { display: block; }
+  .auth-forgot {
+    font-size: 0.72rem; color: rgba(245,240,232,0.4);
+    transition: color 0.3s; cursor: none;
+  }
+  .auth-forgot:hover { color: var(--gold); }
+  .auth-terms {
+    display: flex; align-items: flex-start; gap: 0.7rem;
+    margin-bottom: 1.2rem;
+  }
+  .auth-terms input[type=checkbox] {
+    width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px;
+    accent-color: var(--gold);
+  }
+  .auth-terms label { font-size: 0.75rem; color: rgba(245,240,232,0.55); cursor: none; }
+  /* Dashboard */
+  #dashboard {
+    display: none; padding: 8rem 0;
+    background: linear-gradient(135deg, var(--forest-dark), #1a2a1c);
+  }
+  #dashboard.show { display: block; }
+  .dash-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+  .dash-welcome {
+    font-family: var(--font-serif);
+    font-size: 2.5rem; font-weight: 300; color: var(--ivory);
+  }
+  .dash-welcome span { color: var(--gold); font-style: italic; }
+  .dash-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
+  .dash-tab {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.72rem; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: rgba(245,240,232,0.6);
+    border-radius: 2px;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .dash-tab.active, .dash-tab:hover { background: var(--gold); color: var(--forest-dark); border-color: var(--gold); }
+  .dash-panel { display: none; }
+  .dash-panel.active { display: block; }
+  .dash-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .dash-table th {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(245,240,232,0.4); padding: 0.7rem 1rem;
+    text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .dash-table td {
+    padding: 0.9rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: rgba(245,240,232,0.8);
+  }
+  .dash-empty {
+    text-align: center; padding: 3rem;
+    color: rgba(245,240,232,0.3);
+    font-family: var(--font-serif); font-style: italic;
+    font-size: 1.2rem;
+  }
+  .dash-profile-form { max-width: 400px; }
+  .btn-danger {
+    padding: 0.5rem 1rem;
+    background: rgba(220,60,60,0.15);
+    border: 1px solid rgba(220,60,60,0.3);
+    color: #e06060; font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    border-radius: 2px;
+    transition: background 0.3s;
+    cursor: none;
+  }
+  .btn-danger:hover { background: rgba(220,60,60,0.3); }
+
+  /* ============================================================
+     SHOP SECTION
+  ============================================================ */
+  #shop {
+    padding: 10rem 0;
+    background: var(--ivory);
+    color: var(--charcoal);
+  }
+  #shop .section-label { color: var(--forest); }
+  #shop .section-label::before { background: var(--forest); }
+  #shop .section-title { color: var(--charcoal); }
+  #shop .section-title em { color: var(--forest); }
+  .shop-header { text-align: center; margin-bottom: 4rem; }
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+    gap: 1.5rem;
+  }
+  .product-card {
+    position: relative;
+    background: var(--white);
+    border-radius: 6px; overflow: hidden;
+    border: 1px solid rgba(26,60,46,0.08);
+    transition: transform 0.4s var(--ease), box-shadow 0.4s;
+    cursor: none;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(26,60,46,0.15);
+  }
+  .product-card.is-book {
+    background: linear-gradient(180deg, #fffdfa 0%, #f7f0e4 100%);
+    border-color: rgba(201,168,76,0.32);
+    box-shadow: 0 14px 36px rgba(153,121,55,0.12);
+  }
+  .product-card.is-book::after {
+    content: 'Natasha Library';
+    position: absolute;
+    top: 0.95rem;
+    right: 0.95rem;
+    z-index: 4;
+    padding: 0.28rem 0.62rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.78);
+    border: 1px solid rgba(201,168,76,0.28);
+    color: var(--forest);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .product-img {
+    height: 200px; overflow: hidden; position: relative;
+    background: var(--ivory);
+  }
+  .product-card.is-book .product-img {
+    background:
+      radial-gradient(circle at top left, rgba(255,255,255,0.9), transparent 34%),
+      linear-gradient(135deg, #efe2c4 0%, #d6c19a 100%);
+  }
+  .product-card.is-book .product-img::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 22%, rgba(26,60,46,0.14) 24%, rgba(255,255,255,0) 34%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .product-img img {
+    height: 100%;
+    transition: transform 0.6s var(--ease);
+  }
+  .product-card.is-book .product-img img {
+    position: relative;
+    z-index: 2;
+    width: 76%;
+    height: calc(100% - 1.2rem);
+    margin: 0.6rem auto 0;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 22px rgba(0,0,0,0.22));
+  }
+  .product-card:hover .product-img img { transform: scale(1.06); }
+  .product-category {
+    position: absolute; top: 0.8rem; left: 0.8rem;
+    padding: 0.25rem 0.7rem;
+    background: var(--forest);
+    color: var(--gold); font-size: 0.58rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    border-radius: 2px;
+  }
+  .product-chip {
+    position: absolute;
+    left: 0.8rem;
+    bottom: 0.8rem;
+    z-index: 3;
+    padding: 0.34rem 0.68rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.82);
+    color: var(--forest-dark);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .product-body { padding: 1.2rem; }
+  .product-name {
+    font-family: var(--font-serif);
+    font-size: 1.15rem; font-weight: 500;
+    color: var(--charcoal); margin-bottom: 0.2rem;
+  }
+  .product-card.is-book .product-name {
+    font-size: 1.32rem;
+    line-height: 1.05;
+  }
+  .product-desc { font-size: 0.75rem; color: rgba(28,28,28,0.5); margin-bottom: 0.8rem; }
+  .product-note {
+    margin-bottom: 1rem;
+    padding: 0.72rem 0.82rem;
+    border-radius: 8px;
+    background: rgba(26,60,46,0.045);
+    color: rgba(28,28,28,0.66);
+    font-size: 0.72rem;
+    line-height: 1.6;
+  }
+  .product-card.is-book .product-note {
+    background: rgba(201,168,76,0.12);
+    color: rgba(28,28,28,0.72);
+  }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-card.is-book .product-footer {
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(26,60,46,0.08);
+  }
+  .product-price {
+    font-family: var(--font-serif);
+    font-size: 1.4rem; color: var(--forest);
+  }
+  .btn-add-cart {
+    padding: 0.5rem 1.1rem;
+    background: var(--forest); color: var(--ivory);
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.3s, transform 0.2s;
+    cursor: none;
+  }
+  .btn-add-cart:hover { background: var(--forest-light); transform: scale(1.03); }
+  .btn-add-cart.adding {
+    animation: cartPop 0.4s var(--ease);
+  }
+  @keyframes cartPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+
+  /* CART DRAWER */
+  #cart-drawer {
+    position: fixed; top: 0; right: 0;
+    width: 400px; height: 100vh;
+    background: var(--forest-dark);
+    border-left: 1px solid rgba(201,168,76,0.15);
+    z-index: 8000;
+    transform: translateX(100%);
+    transition: transform 0.5s var(--ease);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  #cart-drawer.open { transform: translateX(0); }
+  #cart-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 7999;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  #cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-header {
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cart-title {
+    font-family: var(--font-serif);
+    font-size: 1.4rem; color: var(--ivory);
+  }
+  .cart-items { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; }
+  .cart-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .cart-item-img {
+    width: 60px; height: 60px; border-radius: 4px; overflow: hidden; flex-shrink: 0;
+  }
+  .cart-item-name { font-size: 0.85rem; color: var(--ivory); margin-bottom: 0.2rem; }
+  .cart-item-price { font-size: 0.8rem; color: var(--gold); }
+  .cart-item-qty {
+    display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;
+  }
+  .qty-btn {
+    width: 24px; height: 24px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px; font-size: 0.9rem;
+    color: var(--ivory); cursor: none;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .qty-btn:hover { background: var(--gold); color: var(--forest-dark); }
+  .qty-num { font-size: 0.85rem; color: var(--ivory); min-width: 20px; text-align: center; }
+  .cart-remove { margin-left: auto; font-size: 0.65rem; color: rgba(245,240,232,0.3); cursor: none; transition: color 0.2s; }
+  .cart-remove:hover { color: #e06060; }
+  .cart-footer { padding: 1.2rem 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+  .cart-total-row {
+    display: flex; justify-content: space-between; margin-bottom: 1rem;
+  }
+  .cart-total-label { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(245,240,232,0.5); }
+  .cart-total-amount { font-family: var(--font-serif); font-size: 1.8rem; color: var(--gold); }
+  .cart-empty-msg { text-align: center; padding: 3rem; color: rgba(245,240,232,0.3); font-style: italic; }
+  /* Cart checkout fields */
+  .cart-checkout { display: none; padding: 0 1.5rem 1.5rem; }
+  .cart-checkout.show { display: block; }
+  .payment-shell {
+    border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 12px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)),
+      rgba(20,40,30,0.72);
+    padding: 1.2rem;
+  }
+  .payment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .payment-title {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    margin-bottom: 0.45rem;
+  }
+  .payment-copy {
+    font-size: 0.86rem;
+    color: rgba(245,240,232,0.62);
+    line-height: 1.6;
+    max-width: 34rem;
+  }
+  .payment-badge {
+    flex-shrink: 0;
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(201,168,76,0.22);
+    color: var(--gold);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .payment-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin: 1rem 0 1.1rem;
+  }
+  .payment-summary-item {
+    padding: 0.85rem 0.95rem;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .payment-summary-label {
+    display: block;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.42);
+    margin-bottom: 0.35rem;
+  }
+  .payment-summary-value {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--ivory);
+    line-height: 1.45;
+    word-break: break-word;
+  }
+  .paypal-status {
+    min-height: 1.35rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.56);
+  }
+  .paypal-status.warning { color: var(--gold-light); }
+  .paypal-status.success { color: #9dd9b9; }
+  .paypal-status.error { color: #ff9d9d; }
+  .paypal-button-wrap {
+    min-height: 46px;
+  }
+  .paypal-button-wrap.is-hidden {
+    display: none;
+  }
+  .paypal-help {
+    margin-top: 0.85rem;
+    font-size: 0.76rem;
+    color: rgba(245,240,232,0.46);
+    line-height: 1.55;
+  }
+
+  /* ============================================================
+     ADMIN PANEL
+  ============================================================ */
+  #admin-modal .modal { max-width: 900px; }
+  .admin-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .admin-tab {
+    padding: 0.5rem 1rem;
+    font-size: 0.68rem; letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: rgba(245,240,232,0.5);
+    border-radius: 2px; cursor: none;
+    transition: all 0.3s;
+  }
+  .admin-tab.active { background: var(--gold); color: var(--forest-dark); border-color: var(--gold); }
+  .admin-panel { display: none; }
+  .admin-panel.active { display: block; }
+  .admin-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+  .admin-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  .admin-table th {
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(245,240,232,0.4); padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    text-align: left;
+  }
+  .admin-table td {
+    padding: 0.7rem 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: rgba(245,240,232,0.75);
+  }
+  .btn-edit {
+    padding: 0.3rem 0.7rem;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); font-size: 0.65rem; border-radius: 2px; cursor: none;
+    transition: background 0.2s;
+  }
+  .btn-edit:hover { background: rgba(201,168,76,0.3); }
+
+  /* ============================================================
+     TESTIMONIALS
+  ============================================================ */
+  #testimonials {
+    padding: 8rem 0;
+    background: var(--forest-dark);
+    overflow: hidden;
+  }
+  .testimonials-header { text-align: center; margin-bottom: 4rem; }
+  .testimonials-track-wrap { position: relative; overflow: hidden; }
+  .testimonials-track {
+    display: flex;
+    transition: transform 0.8s var(--ease);
+  }
+  .testimonial-slide {
+    min-width: 100%; padding: 0 2rem;
+    text-align: center;
+  }
+  .testimonial-stars {
+    color: var(--gold); font-size: 1rem;
+    letter-spacing: 0.3em; margin-bottom: 1.5rem;
+  }
+  .testimonial-quote {
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 300; font-style: italic;
+    color: var(--ivory); line-height: 1.6;
+    max-width: 700px; margin: 0 auto 2rem;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1rem;
+  }
+  .testimonial-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--forest);
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-serif); font-size: 1.1rem;
+    color: var(--gold);
+  }
+  .testimonial-name { font-size: 0.8rem; color: var(--ivory); font-weight: 500; }
+  .testimonial-country { font-size: 0.68rem; color: rgba(245,240,232,0.45); letter-spacing: 0.1em; }
+  .testi-dots {
+    display: flex; justify-content: center; gap: 0.6rem; margin-top: 2.5rem;
+  }
+  .testi-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(245,240,232,0.2);
+    cursor: none; transition: background 0.3s, transform 0.3s;
+  }
+  .testi-dot.active { background: var(--gold); transform: scale(1.3); }
+
+  /* ============================================================
+     GALLERY SECTION
+  ============================================================ */
+  #gallery {
+    padding: 8rem 0;
+    background: var(--charcoal);
+  }
+  .gallery-header { text-align: center; margin-bottom: 4rem; }
+  .gallery-grid {
+    columns: 3; gap: 1rem;
+  }
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    overflow: hidden; border-radius: 4px;
+    cursor: none; position: relative;
+  }
+  .gallery-item img {
+    display: block; width: 100%;
+    transition: transform 0.6s var(--ease);
+    border-radius: 4px;
+  }
+  .gallery-item:hover img { transform: scale(1.04); }
+  .gallery-item-overlay {
+    position: absolute; inset: 0;
+    background: rgba(26,60,46,0.5);
+    opacity: 0;
+    transition: opacity 0.4s;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; color: var(--gold);
+  }
+  .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+  /* Lightbox */
+  #lightbox {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 9000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  #lightbox.open { opacity: 1; pointer-events: all; }
+  #lightbox img {
+    max-width: 90vw; max-height: 90vh;
+    object-fit: contain; border-radius: 4px;
+    transform: scale(0.9);
+    transition: transform 0.5s var(--ease);
+    width: auto;
+  }
+  #lightbox.open img { transform: scale(1); }
+  #lightbox-close {
+    position: absolute; top: 2rem; right: 2rem;
+    width: 44px; height: 44px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ivory); font-size: 1.2rem;
+    cursor: none; transition: all 0.3s;
+  }
+  #lightbox-close:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ============================================================
+     CONTACT SECTION
+  ============================================================ */
+  #contact {
+    padding: 8rem 0;
+    background: var(--ivory);
+    color: var(--charcoal);
+  }
+  #contact .section-label { color: var(--forest); }
+  #contact .section-label::before { background: var(--forest); }
+  #contact .section-title { color: var(--charcoal); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-form .form-group input, .contact-form .form-group select, .contact-form .form-group textarea {
+    background: rgba(26,60,46,0.04);
+    border: 1px solid rgba(26,60,46,0.15);
+    color: var(--charcoal);
+  }
+  .contact-form .form-group input:focus, .contact-form .form-group textarea:focus {
+    border-color: var(--forest);
+    background: rgba(26,60,46,0.05);
+  }
+  .contact-form .form-group label { color: rgba(28,28,28,0.5); }
+  .contact-form .btn-submit {
+    background: var(--forest);
+    color: var(--ivory);
+  }
+  .contact-form .btn-submit:hover { opacity: 0.85; }
+  .contact-info { margin-top: 0; }
+  .contact-map-placeholder {
+    height: 220px; background: linear-gradient(135deg, var(--forest), var(--forest-light));
+    border-radius: 8px; margin-bottom: 2rem;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(245,240,232,0.4); font-size: 0.75rem; letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-detail-item {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.88rem; color: rgba(28,28,28,0.7);
+  }
+  .contact-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--forest); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 0.9rem;
+  }
+  .social-links { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+  .social-link {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(26,60,46,0.2);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--forest); transition: all 0.3s;
+    cursor: none;
+  }
+  .social-link:hover { background: var(--forest); color: var(--gold); border-color: var(--forest); }
+
+  /* ============================================================
+     FOOTER
+  ============================================================ */
+  footer {
+    background: var(--forest-dark);
+    padding: 5rem 0 2rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 4rem;
+  }
+  .footer-brand .nav-logo { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .footer-desc { font-size: 0.82rem; color: rgba(245,240,232,0.45); line-height: 1.8; max-width: 280px; margin-bottom: 1.5rem; }
+  .footer-newsletter-title { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .footer-newsletter { display: flex; gap: 0; }
+  .footer-newsletter input {
+    flex: 1; padding: 0.7rem 1rem;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-right: none;
+    border-radius: 2px 0 0 2px;
+    color: var(--ivory); font-size: 0.8rem;
+  }
+  .footer-newsletter input::placeholder { color: rgba(245,240,232,0.3); }
+  .footer-newsletter input:focus { outline: none; border-color: var(--gold); }
+  .footer-newsletter button {
+    padding: 0.7rem 1.2rem;
+    background: var(--gold); color: var(--forest-dark);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+    border-radius: 0 2px 2px 0;
+    transition: background 0.3s;
+  }
+  .footer-newsletter button:hover { background: var(--gold-light); }
+  .footer-col-title {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-links a {
+    font-size: 0.82rem; color: rgba(245,240,232,0.5);
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--ivory); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-copy { font-size: 0.72rem; color: rgba(245,240,232,0.3); }
+  .footer-admin-btn {
+    font-size: 0.65rem; color: rgba(245,240,232,0.2);
+    transition: color 0.3s; cursor: none;
+    letter-spacing: 0.1em;
+  }
+  .footer-admin-btn:hover { color: rgba(245,240,232,0.5); }
+
+  /* ============================================================
+     TOAST NOTIFICATIONS
+  ============================================================ */
+  #toast-container {
+    position: fixed; bottom: 2rem; right: 2rem;
+    z-index: 99000;
+    display: flex; flex-direction: column; gap: 0.6rem;
+  }
+  .toast {
+    background: rgba(20,40,30,0.95);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-left: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 0.8rem 1.2rem;
+    font-size: 0.82rem; color: var(--ivory);
+    min-width: 240px;
+    backdrop-filter: blur(20px);
+    transform: translateX(120%);
+    transition: transform 0.4s var(--ease);
+    box-shadow: var(--shadow-sm);
+  }
+  .toast.show { transform: translateX(0); }
+  .toast.success { border-left-color: #4caf80; }
+  .toast.error { border-left-color: #e06060; }
+
+  /* ============================================================
+     RESPONSIVE
+  ============================================================ */
+  @media (max-width: 1024px) {
+    .packages-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { columns: 2; }
+  }
+  @media (max-width: 768px) {
+    :root { --nav-height: 64px; }
+    #navbar { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .auth-wrapper { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2,1fr); }
+    .gallery-grid { columns: 2; }
+    #cart-drawer { width: 100vw; }
+    .modal { padding: 2rem 1.5rem; }
+    .about-img-badge { right: 0; }
+    .shop-grid { grid-template-columns: repeat(2,1fr); }
+    .dash-tabs { flex-wrap: wrap; }
+    .payment-header { flex-direction: column; }
+    .payment-summary { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .gallery-grid { columns: 1; }
+    .shop-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .hero-headline { font-size: 2.8rem; }
+  }
+
+  /* Parallax bg sections */
+  .parallax-section {
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+  }
+  /* Decorative dots pattern */
+  .dot-pattern {
+    background-image: radial-gradient(circle, rgba(201,168,76,0.1) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Divider ornament */
+  .divider-ornament {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1rem; margin: 4rem 0;
+    color: rgba(201,168,76,0.4);
+    font-size: 0.6rem; letter-spacing: 0.5em; text-transform: uppercase;
+  }
+  .divider-ornament::before, .divider-ornament::after {
+    content: ''; flex: 1; max-width: 120px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3));
+  }
+  .divider-ornament::after { background: linear-gradient(90deg, rgba(201,168,76,0.3), transparent); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--charcoal); }
+  ::-webkit-scrollbar-thumb { background: var(--forest); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+  /* Selection */
+  ::selection { background: rgba(201,168,76,0.25); color: var(--ivory); }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <div class="splash-logo">Natasha<span>✦</span> COLLECTIVE</div>
+  <div class="splash-bar-track"><div class="splash-bar"></div></div>
+</div>
+
+<!-- MOBILE MENU -->
+<nav class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="closeMobileMenu()">About</a>
+  <a href="#retreats" onclick="closeMobileMenu()">Retreats</a>
+  <a href="#shop" onclick="closeMobileMenu()">Shop</a>
+  <a href="#testimonials" onclick="closeMobileMenu()">Stories</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  <a href="#auth" onclick="closeMobileMenu()" style="color:var(--gold);">Sign In</a>
+</nav>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Natasha <span>✦</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#retreats">Retreats</a>
+    <a href="#shop">Shop</a>
+    <a href="#testimonials">Stories</a>
+    <a href="#contact">Contact</a>
+    <button class="nav-cart-btn" onclick="toggleCart()" aria-label="Cart">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cart-badge" id="cart-badge">0</span>
+    </button>
+    <a href="#auth" class="nav-cta" id="nav-auth-btn">Sign In</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-vignette"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Yoga silhouette SVG -->
+  <svg class="hero-silhouette" viewBox="0 0 200 280" fill="currentColor" color="white">
+    <!-- Simple yoga tree pose silhouette -->
+    <ellipse cx="100" cy="40" rx="22" ry="22"/>
+    <line x1="100" y1="62" x2="100" y2="155" stroke="white" stroke-width="10" stroke-linecap="round"/>
+    <line x1="100" y1="95" x2="55" y2="130" stroke="white" stroke-width="8" stroke-linecap="round"/>
+    <line x1="100" y1="95" x2="145" y2="75" stroke="white" stroke-width="8" stroke-linecap="round"/>
+    <line x1="100" y1="155" x2="100" y2="240" stroke="white" stroke-width="10" stroke-linecap="round"/>
+    <line x1="100" y1="190" x2="60" y2="230" stroke="white" stroke-width="8" stroke-linecap="round"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Luxury Yoga Retreats Since 2016</div>
+    <h1 class="hero-headline" id="typed-headline"><span id="typed-text"></span><span class="typed-cursor"></span></h1>
+    <p class="hero-sub">Journey inward. Reconnect with your essence. Experience the world's most sacred landscapes through the lens of conscious movement.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="openBookingModal()"><span>Book a Retreat</span></button>
+      <a href="#retreats" class="btn-outline">Explore Packages</a>
+    </div>
+  </div>
+
+  <div class="scroll-arrow" style="opacity:0;animation:heroFadeUp 1s 3.8s var(--ease) forwards, scrollArrow 2s 4.8s ease-in-out infinite">
+    <div class="scroll-arrow-icon"><div class="scroll-arrow-dot"></div></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-img-wrap">
+          <div class="about-img">
+            <img src="NA.png" alt="Founder portrait" loading="lazy">
+          </div>
+          <div class="about-img-badge">
+            <div class="badge-num">9</div>
+            <div class="badge-label">Years of Practice</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="reveal reveal-delay-1">
+          <div class="section-label">Our Story</div>
+          <h2 class="section-title">Born from a <em>deep calling</em> to serve.</h2>
+          <p class="section-desc">Maya Devara is a 500-hour certified yoga instructor, author, and retreat facilitator who has guided thousands of students toward profound inner transformation. After a decade of studying under masters in India, Bali, and Greece, she founded Natasha Collective to bring sacred practice to seekers worldwide.</p>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <blockquote class="about-quote">"Yoga is not what you do on the mat — it is who you become when you step off it."</blockquote>
+        </div>
+        <div class="reveal reveal-delay-3">
+          <div class="founder-card">
+            <div class="founder-avatar">
+              <img src="NA.png" alt="Maya Devara" loading="lazy">
+            </div>
+            <div>
+              <div class="founder-name">Maya Devara</div>
+              <div class="founder-creds">500H RYT · Author · Retreat Facilitator · 12 Countries</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stats-row reveal">
+      <div class="stat-item">
+        <div class="stat-num" data-target="369">0</div>
+        <div class="stat-label">Students Transformed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-target="3">0</div>
+        <div class="stat-label">Countries</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-target="8">0</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-target="3">0</div>
+        <div class="stat-label">Books Published</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RETREATS ===================== -->
+<section id="retreats">
+  <div class="section-inner">
+    <div class="retreats-header">
+      <div class="reveal">
+        <div class="section-label" style="justify-content:center;">Destinations</div>
+        <h2 class="section-title" style="text-align:center;">Luxury Yoga Retreats <em>Around the World</em></h2>
+        <p class="section-desc" style="margin:0 auto;text-align:center;">Each retreat is meticulously curated to blend transformative practice with extraordinary landscapes and unparalleled comfort.</p>
+      </div>
+    </div>
+    <div class="packages-grid">
+      <div class="package-card reveal reveal-delay-1">
+        <div class="package-img">
+          <img src="se.png" alt="Santorini" loading="lazy">
+          <div class="package-img-overlay"></div>
+          <div class="package-tag">Greece</div>
+          <div class="package-price">£500 <small>per person</small></div>
+        </div>
+        <div class="package-body">
+          <div class="package-location">Santorini, Greece</div>
+          <div class="package-name">Santorini Sunrise Retreat</div>
+          <div class="package-duration">✦ 7 Days · 6 Nights · All Inclusive</div>
+          <ul class="package-includes">
+            <li>Daily sunrise yoga & meditation sessions</li>
+            <li>Luxury cliffside accommodation</li>
+            <li>Farm-to-table Mediterranean cuisine</li>
+            <li>Caldera sunset sailing excursion</li>
+            <li>Private sound healing ceremony</li>
+          </ul>
+          <button class="btn-book" onclick="openBookingModal('Santorini Sunrise Retreat — Greece')">Book This Retreat</button>
+        </div>
+      </div>
+
+      <div class="package-card reveal reveal-delay-2">
+        <div class="package-img">
+          <img src="jang.png" alt="Andalucia" loading="lazy">
+          <div class="package-img-overlay"></div>
+          <div class="package-tag">Spain</div>
+          <div class="package-price">£500 <small>per person</small></div>
+        </div>
+        <div class="package-body">
+          <div class="package-location">Andalucia, Spain</div>
+          <div class="package-name">Andalucia Soul Journey</div>
+          <div class="package-duration">✦ 7 Days · 6 Nights · All Inclusive</div>
+          <ul class="package-includes">
+            <li>Morning & evening yoga flows</li>
+            <li>Authentic Andalusian guesthouse stay</li>
+            <li>Local organic food experiences</li>
+            <li>Flamenco & culture immersion evening</li>
+            <li>Olive grove walking meditation</li>
+          </ul>
+          <button class="btn-book" onclick="openBookingModal('Andalucia Soul Journey — Spain')">Book This Retreat</button>
+        </div>
+      </div>
+
+      <div class="package-card reveal reveal-delay-3">
+        <div class="package-img">
+          <img src="Pasted image (7).png" alt="Bali" loading="lazy">
+          <div class="package-img-overlay"></div>
+          <div class="package-tag">Bali</div>
+          <div class="package-price">£500 <small>per person</small></div>
+        </div>
+        <div class="package-body">
+          <div class="package-location">Ubud, Bali</div>
+          <div class="package-name">Sacred Forest Immersion</div>
+          <div class="package-duration">✦ 7 Days · 6 Nights · All Inclusive</div>
+          <ul class="package-includes">
+            <li>Forest bathing & sunrise asana</li>
+            <li>Private jungle villa with pool</li>
+            <li>Organic Balinese farm meals</li>
+            <li>Sacred temple ceremony experience</li>
+            <li>Traditional Balinese healing ritual</li>
+          </ul>
+          <button class="btn-book" onclick="openBookingModal('Sacred Forest Immersion — Bali')">Book This Retreat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BOOKING MODAL ===================== -->
+<div class="modal-overlay" id="booking-modal" onclick="handleModalBackdropClick(event,'booking-modal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('booking-modal')">✕</button>
+    <div id="booking-form-wrap">
+      <div class="modal-title">Reserve Your Journey</div>
+      <div class="modal-sub">Complete the form below to secure your place. Limited spaces available.</div>
+      <form id="booking-form" onsubmit="submitBooking(event)">
+        <div class="form-row">
+          <div class="form-group" id="fg-bname">
+            <label>Full Name</label>
+            <input type="text" id="b-name" placeholder="Your full name">
+            <div class="form-error">Please enter your name</div>
+          </div>
+          <div class="form-group" id="fg-bemail">
+            <label>Email Address</label>
+            <input type="email" id="b-email" placeholder="your@email.com">
+            <div class="form-error">Please enter a valid email</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" id="fg-bphone">
+            <label>Phone Number</label>
+            <input type="tel" id="b-phone" placeholder="+1 234 567 8900">
+            <div class="form-error">Please enter your phone</div>
+          </div>
+          <div class="form-group" id="fg-bretreat">
+            <label>Select Retreat</label>
+            <select id="b-retreat">
+              <option value="">Choose a retreat...</option>
+              <option>Santorini Sunrise Retreat — Greece</option>
+              <option>Andalucia Soul Journey — Spain</option>
+              <option>Sacred Forest Immersion — Bali</option>
+            </select>
+            <div class="form-error">Please select a retreat</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" id="fg-bdate">
+            <label>Preferred Date</label>
+            <input type="date" id="b-date">
+            <div class="form-error">Please select a date</div>
+          </div>
+          <div class="form-group">
+            <label>Number of People</label>
+            <select id="b-people" onchange="updateBookingPrice()">
+              <option value="1">1 Person</option>
+              <option value="2">2 People</option>
+              <option value="3">3 People</option>
+              <option value="4">4 People</option>
+              <option value="5">5 People</option>
+            </select>
+          </div>
+        </div>
+        <div class="price-display">
+          <span class="pd-label">Total Investment</span>
+          <span class="pd-amount" id="booking-price-display">£500</span>
+        </div>
+        <hr class="modal-divider">
+        <div class="modal-section-title">Pay With PayPal</div>
+        <div class="payment-shell">
+          <div class="payment-header">
+            <div>
+              <div class="payment-title">Secure PayPal Checkout</div>
+              <div class="payment-copy">Complete your retreat details, then approve the payment inside PayPal's secure checkout window. Card details are no longer stored on this page.</div>
+            </div>
+            <div class="payment-badge">PayPal</div>
+          </div>
+          <div class="payment-summary">
+            <div class="payment-summary-item">
+              <span class="payment-summary-label">Retreat</span>
+              <span class="payment-summary-value" id="booking-summary-retreat">Choose a retreat</span>
+            </div>
+            <div class="payment-summary-item">
+              <span class="payment-summary-label">Date</span>
+              <span class="payment-summary-value" id="booking-summary-date">Select a date</span>
+            </div>
+            <div class="payment-summary-item">
+              <span class="payment-summary-label">Guests</span>
+              <span class="payment-summary-value" id="booking-summary-people">1 person</span>
+            </div>
+            <div class="payment-summary-item">
+              <span class="payment-summary-label">Total</span>
+              <span class="payment-summary-value" id="booking-summary-total">£500</span>
+            </div>
+          </div>
+          <div class="paypal-status warning" id="booking-paypal-status">I will put netasha   PayPal client ID into the config below to enable live booking payments.</div>
+          <div class="paypal-button-wrap is-hidden" id="booking-paypal-button-wrap">
+            <div id="booking-paypal-buttons"></div>
+          </div>
+          <div class="paypal-help">If you press Enter after filling the form, we will guide you down to the PayPal button so guests can still complete checkout smoothly.</div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-success" id="booking-success">
+      <svg class="success-check" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="36"/>
+        <path d="M24 40 l12 12 l20 -22"/>
+      </svg>
+      <div class="success-title">Booking Confirmed!</div>
+      <div class="success-sub">Your retreat has been reserved. A confirmation email will be sent shortly. We look forward to welcoming you.</div>
+      <div class="confirmation-num" id="confirmation-num">REF: —</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== AUTH / DASHBOARD ===================== -->
+<section id="auth">
+  <div class="section-inner">
+    <div class="auth-wrapper">
+      <div class="auth-text reveal">
+        <div class="section-label">Your Journey</div>
+        <h2 class="section-title">Join our <em>sacred community</em></h2>
+        <p class="section-desc">Create your account to manage bookings, access exclusive content, and receive early access to new retreat dates.</p>
+        <div style="margin-top:2rem;display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:flex;align-items:center;gap:1rem;font-size:0.82rem;color:rgba(245,240,232,0.6)">
+            <span style="color:var(--gold);font-size:1.1rem">✦</span> Manage all retreat bookings in one place
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;font-size:0.82rem;color:rgba(245,240,232,0.6)">
+            <span style="color:var(--gold);font-size:1.1rem">✦</span> Exclusive member discounts and early access
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;font-size:0.82rem;color:rgba(245,240,232,0.6)">
+            <span style="color:var(--gold);font-size:1.1rem">✦</span> Personalised retreat recommendations
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+            <button class="auth-tab" onclick="switchAuthTab('register')">Create Account</button>
+          </div>
+          <!-- LOGIN FORM -->
+          <div class="auth-form active" id="login-form">
+            <div class="form-group" id="fg-lemail">
+              <label>Email Address</label>
+              <input type="email" id="l-email" placeholder="your@email.com">
+              <div class="form-error">Please enter a valid email</div>
+            </div>
+            <div class="form-group" id="fg-lpass">
+              <label>Password</label>
+              <input type="password" id="l-pass" placeholder="••••••••">
+              <div class="form-error">Password is required</div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-bottom:1.2rem;">
+              <span class="auth-forgot" onclick="showToast('A reset link has been sent to your email.','success')">Forgot password?</span>
+            </div>
+            <button class="btn-submit" onclick="handleLogin()">Sign In</button>
+          </div>
+          <!-- REGISTER FORM -->
+          <div class="auth-form" id="register-form">
+            <div class="form-group" id="fg-rname">
+              <label>Full Name</label>
+              <input type="text" id="r-name" placeholder="Your full name">
+              <div class="form-error">Please enter your name</div>
+            </div>
+            <div class="form-group" id="fg-remail">
+              <label>Email Address</label>
+              <input type="email" id="r-email" placeholder="your@email.com">
+              <div class="form-error">Please enter a valid email</div>
+            </div>
+            <div class="form-group" id="fg-rpass">
+              <label>Password</label>
+              <input type="password" id="r-pass" placeholder="Min 8 characters">
+              <div class="form-error">Password must be at least 8 characters</div>
+            </div>
+            <div class="form-group" id="fg-rpass2">
+              <label>Confirm Password</label>
+              <input type="password" id="r-pass2" placeholder="Repeat password">
+              <div class="form-error">Passwords do not match</div>
+            </div>
+            <div class="form-group">
+              <label>Profile Picture (optional)</label>
+              <input type="file" id="r-profile-pic" accept="image/*">
+              <div class="form-hint">JPG, PNG, or GIF. Max 1MB.</div>
+            </div>
+            <div class="form-group">
+              <label>Profile Picture (optional)</label>
+              <input type="file" id="r-profile-pic" accept="image/*">
+              <div class="form-hint">JPG, PNG, or GIF. Max 1MB.</div>
+            </div>
+            <div class="auth-terms">
+              <input type="checkbox" id="r-terms">
+              <label for="r-terms">I agree to the Terms & Conditions and Privacy Policy</label>
+            </div>
+            <button class="btn-submit" onclick="handleRegister()">Create Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="section-inner">
+    <div class="dash-header">
+      <div class="dash-welcome">Welcome back, <span id="dash-user-name">Friend</span> ✦</div>
+      <button class="btn-danger" onclick="handleLogout()">Sign Out</button>
+    </div>
+    <div class="dash-tabs">
+      <button class="dash-tab active" onclick="switchDashTab('bookings')">My Bookings</button>
+      <button class="dash-tab" onclick="switchDashTab('orders')">My Orders</button>
+      <button class="dash-tab" onclick="switchDashTab('profile')">Profile</button>
+    </div>
+    <div class="dash-panel active" id="dash-bookings">
+      <div id="dash-bookings-content"></div>
+    </div>
+    <div class="dash-panel" id="dash-orders">
+      <div id="dash-orders-content"></div>
+    </div>
+    <div class="dash-panel" id="dash-profile">
+      <div class="dash-profile-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="profile-name">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="profile-email">
+        </div>
+        <button class="btn-submit" onclick="saveProfile()" style="width:auto;padding:0.8rem 2rem;border-radius:2px;">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SHOP ===================== -->
+<section id="shop">
+  <div class="section-inner">
+    <div class="shop-header">
+      <div class="reveal">
+        <div class="section-label" style="justify-content:center;color:var(--forest)">Natasha Library & Store</div>
+        <h2 class="section-title" style="text-align:center;color:var(--charcoal)">Beautiful books for your <em style="color:var(--forest)">practice</em></h2>
+        <p class="section-desc" style="margin:0 auto;text-align:center;color:rgba(28,28,28,0.6)">Thoughtfully chosen books, journals, and ritual pieces designed to feel calm, premium, and deeply personal.</p>
+      </div>
+    </div>
+    <div class="shop-grid reveal" id="shop-grid"></div>
+  </div>
+</section>
+
+<!-- CART OVERLAY -->
+<div id="cart-overlay" onclick="toggleCart()"></div>
+<!-- CART DRAWER -->
+<div id="cart-drawer">
+  <div class="cart-header">
+    <div class="cart-title">Your Cart</div>
+    <button class="modal-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount" id="cart-total">£0</span>
+    </div>
+    <button class="btn-submit" onclick="showCartCheckout()">Checkout</button>
+  </div>
+  <div class="cart-checkout" id="cart-checkout-panel">
+    <hr class="modal-divider">
+    <div class="modal-section-title">Pay With PayPal</div>
+    <div class="payment-shell">
+      <div class="payment-header">
+        <div>
+          <div class="payment-title">Fast Shop Checkout</div>
+          <div class="payment-copy">Buyers can review the basket and finish payment through PayPal's secure flow. Your store stays clean, and you avoid collecting card details in this page.</div>
+        </div>
+        <div class="payment-badge">PayPal</div>
+      </div>
+      <div class="payment-summary">
+        <div class="payment-summary-item">
+          <span class="payment-summary-label">Items</span>
+          <span class="payment-summary-value" id="cart-summary-items">0 items</span>
+        </div>
+        <div class="payment-summary-item">
+          <span class="payment-summary-label">Order Total</span>
+          <span class="payment-summary-value" id="cart-summary-total">£0.00</span>
+        </div>
+      </div>
+      <div class="paypal-status warning" id="cart-paypal-status">Paste your PayPal client ID into the config below to enable live shop checkout.</div>
+      <div class="paypal-button-wrap is-hidden" id="cart-paypal-button-wrap">
+        <div id="cart-paypal-buttons"></div>
+      </div>
+      <div class="paypal-help">The PayPal button will open a secure approval flow. Once approved, we save the order in your customer dashboard and admin panel.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="testimonials-header">
+      <div class="reveal">
+        <div class="section-label" style="justify-content:center;">Sacred Stories</div>
+        <h2 class="section-title" style="text-align:center;">Words from our <em>community</em></h2>
+      </div>
+    </div>
+    <div class="testimonials-track-wrap reveal">
+      <div class="testimonials-track" id="testi-track">
+        <div class="testimonial-slide">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"The Bali retreat completely transformed my relationship with myself. Maya's guidance is tender, wise, and deeply powerful. I left feeling like an entirely new person."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SL</div>
+            <div>
+              <div class="testimonial-name">Sophie Laurent</div>
+              <div class="testimonial-country">Paris, France</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"Santorini was beyond anything I could have imagined. The combination of breathtaking scenery, expert instruction, and genuine community created magic I still carry with me."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JM</div>
+            <div>
+              <div class="testimonial-name">James Morrison</div>
+              <div class="testimonial-country">London, UK</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"I've attended retreats all over the world, and Natasha Collective stands in a category entirely its own. The attention to detail, the sacred atmosphere — it is truly incomparable."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AR</div>
+            <div>
+              <div class="testimonial-name">Amara Rivera</div>
+              <div class="testimonial-country">New York, USA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-dots">
+        <div class="testi-dot active" onclick="goToSlide(0)"></div>
+        <div class="testi-dot" onclick="goToSlide(1)"></div>
+        <div class="testi-dot" onclick="goToSlide(2)"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="gallery-header">
+      <div class="reveal">
+        <div class="section-label" style="justify-content:center;">Visual Journey</div>
+        <h2 class="section-title" style="text-align:center;">Life at <em>Natasha</em></h2>
+      </div>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1200&q=80')">
+        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80" alt="Yoga practice" loading="lazy">
+        <div class="gallery-item-overlay">⊕</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1545389336-cf090694435e?w=1200&q=80')">
+        <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=600&q=80" alt="Meditation" loading="lazy">
+        <div class="gallery-item-overlay">⊕</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&q=80')">
+        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&q=80" alt="Santorini" loading="lazy">
+        <div class="gallery-item-overlay">⊕</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1200&q=80')">
+        <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&q=80" alt="Bali temple" loading="lazy">
+        <div class="gallery-item-overlay">⊕</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=1200&q=80')">
+        <img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=600&q=80" alt="Yoga outdoors" loading="lazy">
+        <div class="gallery-item-overlay">⊕</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1516802273409-68526ee1bdd6?w=1200&q=80')">
+        <img src="https://images.unsplash.com/photo-1516802273409-68526ee1bdd6?w=600&q=80" alt="Sunset yoga" loading="lazy">
+        <div class="gallery-item-overlay">⊕</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1524863479829-916d8e77f114?w=1200&q=80')">
+        <img src="https://images.unsplash.com/photo-1524863479829-916d8e77f114?w=600&q=80" alt="Wellness retreat" loading="lazy">
+        <div class="gallery-item-overlay">⊕</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1200&q=80')">
+        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80" alt="Advanced yoga" loading="lazy">
+        <div class="gallery-item-overlay">⊕</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()">
+  <div id="lightbox-close" onclick="closeLightbox()">✕</div>
+  <img id="lightbox-img" src="" alt="Gallery image">
+</div>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Begin your <em>conversation</em></h2>
+        <p class="section-desc" style="color:rgba(28,28,28,0.65);margin-bottom:2.5rem;">Have questions about a retreat? Ready to book a private group experience? We'd love to hear from you.</p>
+        <div class="contact-form">
+          <form onsubmit="submitContact(event)">
+            <div class="form-row">
+              <div class="form-group" id="fg-cname">
+                <label style="color:rgba(28,28,28,0.5)">Name</label>
+                <input type="text" id="c-name" placeholder="Your name">
+                <div class="form-error">Required</div>
+              </div>
+              <div class="form-group" id="fg-cemail">
+                <label style="color:rgba(28,28,28,0.5)">Email</label>
+                <input type="email" id="c-email" placeholder="your@email.com">
+                <div class="form-error">Required</div>
+              </div>
+            </div>
+            <div class="form-group" id="fg-csubject">
+              <label style="color:rgba(28,28,28,0.5)">Subject</label>
+              <input type="text" id="c-subject" placeholder="How can we help?">
+              <div class="form-error">Required</div>
+            </div>
+            <div class="form-group">
+              <label style="color:rgba(28,28,28,0.5)">Message</label>
+              <textarea id="c-message" rows="5" placeholder="Tell us about your journey..." style="resize:vertical;background:rgba(26,60,46,0.04);border:1px solid rgba(26,60,46,0.15);border-radius:4px;padding:0.8rem 1rem;color:var(--charcoal);width:100%;font-size:0.9rem;"></textarea>
+            </div>
+            <button type="submit" class="btn-submit" style="background:var(--forest);color:var(--ivory);width:auto;padding:0.9rem 2.5rem;border-radius:2px;">Send Message</button>
+          </form>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="contact-map-placeholder">
+          <span>✦ World Map · Our Retreats ✦</span>
+        </div>
+        <div class="contact-details">
+          <div class="contact-detail-item">
+            <div class="contact-icon">✉</div>
+            <div>hello@natashacollective.com</div>
+          </div>
+          <div class="contact-detail-item">
+            <div class="contact-icon">☎</div>
+            <div>+1 (888) 555-YOGA</div>
+          </div>
+          <div class="contact-detail-item">
+            <div class="contact-icon">◎</div>
+            <div>Globally Located · Virtually Present</div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="YouTube">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><polygon fill="currentColor" stroke="none" points="10,9 16,12 10,15"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="section-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="nav-logo">NATASHA <span>✦</span></span>
+        <p class="footer-desc">Transformative yoga retreats in the world's most sacred landscapes. Where ancient wisdom meets modern luxury.</p>
+        <div class="footer-newsletter-title">Stay Connected</div>
+        <div class="footer-newsletter">
+          <input type="email" id="newsletter-email" placeholder="your@email.com">
+          <button onclick="subscribeNewsletter()">JOIN</button>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Destinations</div>
+        <div class="footer-links">
+          <a href="#retreats">Santorini, Greece</a>
+          <a href="#retreats">Andalucia, Spain</a>
+          <a href="#retreats">Ubud, Bali</a>
+          <a href="#retreats">All Retreats</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="#about">About Maya</a>
+          <a href="#testimonials">Student Stories</a>
+          <a href="#shop">Sacred Store</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Refund Policy</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Natasha Collective. All rights reserved. Crafted with ✦ intention.</div>
+      <button class="footer-admin-btn" onclick="openAdminLogin()">Admin</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== ADMIN LOGIN MODAL ===================== -->
+<div class="modal-overlay" id="admin-login-modal" onclick="handleModalBackdropClick(event,'admin-login-modal')">
+  <div class="modal" style="max-width:380px;">
+    <button class="modal-close" onclick="closeModal('admin-login-modal')">✕</button>
+    <div class="modal-title">Admin Access</div>
+    <div class="modal-sub">Enter administrator credentials to continue.</div>
+    <div class="form-group">
+      <label>Admin Password</label>
+      <input type="password" id="admin-pass-input" placeholder="Password">
+    </div>
+    <button class="btn-submit" onclick="checkAdminLogin()">Enter Admin Panel</button>
+  </div>
+</div>
+
+<!-- ===================== ADMIN PANEL MODAL ===================== -->
+<div class="modal-overlay" id="admin-modal" onclick="handleModalBackdropClick(event,'admin-modal')">
+  <div class="modal" style="max-width:900px;">
+    <button class="modal-close" onclick="closeModal('admin-modal')">✕</button>
+    <div class="modal-title">Admin Dashboard</div>
+    <div class="modal-sub">Manage your Natasha Collective business.</div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-admin-tab="add-product" onclick="switchAdminTab('add-product')">Add Product</button>
+      <button class="admin-tab" data-admin-tab="manage-products" onclick="switchAdminTab('manage-products')">Products</button>
+      <button class="admin-tab" data-admin-tab="view-bookings" onclick="switchAdminTab('view-bookings')">Bookings</button>
+      <button class="admin-tab" data-admin-tab="view-orders" onclick="switchAdminTab('view-orders')">Orders</button>
+      <button class="admin-tab" data-admin-tab="view-users" onclick="switchAdminTab('view-users')">Users</button>
+    </div>
+    <!-- ADD PRODUCT -->
+    <div class="admin-panel active" id="admin-add-product">
+      <form id="admin-product-form" onsubmit="adminAddProduct(event)">
+        <div class="modal-section-title" id="admin-product-form-title">Add Product</div>
+        <div class="form-hint" id="admin-product-form-subtitle" style="margin:-0.5rem 0 1.2rem;">Create a new product for the Natasha store.</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="ap-name" placeholder="Product name" required>
+          </div>
+          <div class="form-group">
+            <label>Price (£)</label>
+            <input type="number" id="ap-price" placeholder="29" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" id="ap-desc" placeholder="Short description">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="ap-category">
+              <option value="Book">Book</option>
+              <option value="Item">Item</option>
+              <option value="Retreat">Retreat</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Stock Quantity</label>
+            <input type="number" id="ap-stock" placeholder="10" value="10">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Image URL</label>
+          <input type="url" id="ap-img" placeholder="https://images.unsplash.com/..." oninput="handleAdminImageUrlInput()">
+          <div class="form-hint">Paste an image link here, or upload an image file from your device below.</div>
+        </div>
+        <div class="form-group">
+          <label>Upload Image File</label>
+          <input type="file" id="ap-img-file" class="file-input" accept="image/*" onchange="handleAdminImageFileChange(event)">
+          <div class="form-hint">JPG, PNG, GIF, SVG, or WebP. Keep files small for this browser-based store.</div>
+          <div class="upload-actions">
+            <button type="button" class="btn-edit" onclick="clearAdminImageFile()">Clear Uploaded File</button>
+            <div class="form-hint" style="margin:0;">If a file is selected, it will be used instead of the image URL.</div>
+          </div>
+          <div class="admin-image-preview empty" id="ap-img-preview">
+            <span>No image selected yet.</span>
+          </div>
+          <div class="admin-image-meta" id="ap-img-meta"></div>
+        </div>
+        <div class="admin-form-actions">
+          <button type="submit" class="btn-submit" id="admin-product-submit-btn" style="width:auto;padding:0.8rem 2.5rem;border-radius:2px;">Add Product</button>
+          <button type="button" class="btn-danger" id="admin-product-cancel-btn" onclick="cancelAdminProductEdit()" style="display:none;">Cancel Edit</button>
+        </div>
+      </form>
+    </div>
+    <!-- MANAGE PRODUCTS -->
+    <div class="admin-panel" id="admin-manage-products">
+      <div style="overflow-x:auto;"><table class="admin-table" id="admin-products-table">
+        <thead><tr><th>Name</th><th>Price</th><th>Category</th><th>Stock</th><th>Actions</th></tr></thead>
+        <tbody id="admin-products-tbody"></tbody>
+      </table></div>
+    </div>
+    <!-- VIEW BOOKINGS -->
+    <div class="admin-panel" id="admin-view-bookings">
+      <div style="overflow-x:auto;"><table class="admin-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Retreat</th><th>Date</th><th>People</th><th>Total</th></tr></thead>
+        <tbody id="admin-bookings-tbody"></tbody>
+      </table></div>
+    </div>
+    <!-- VIEW ORDERS -->
+    <div class="admin-panel" id="admin-view-orders">
+      <div style="overflow-x:auto;"><table class="admin-table">
+        <thead><tr><th>Order ID</th><th>User</th><th>Items</th><th>Total</th><th>Date</th></tr></thead>
+        <tbody id="admin-orders-tbody"></tbody>
+      </table></div>
+    </div>
+    <!-- VIEW USERS -->
+    <div class="admin-panel" id="admin-view-users">
+      <div style="overflow-x:auto;"><table class="admin-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Joined</th></tr></thead>
+        <tbody id="admin-users-tbody"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<script>
+/* ================================================================
+   STATE & STORAGE
+================================================================ */
+const LS = {
+  get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch(e) { return null; } },
+  set: (k,v) => {
+    try {
+      localStorage.setItem(k, JSON.stringify(v));
+      return true;
+    } catch (e) {
+      console.error(`Failed to save ${k} in localStorage`, e);
+      return false;
+    }
+  },
+};
+
+// Default products
+const defaultProducts = [
+  { id: 'p1', name: 'The Breath of Being', desc: 'Signature hardcover by Maya Devara', note: 'A calm, beautifully paced guide to breathwork, ritual, and coming home to yourself.', edition: 'Hardcover Edition', price: 29, category: 'Book', stock: 50, img: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&q=80' },
+  { id: 'p2', name: 'Soul & Silence', desc: 'Clothbound meditation journal, 180 pages', note: 'A reflective companion for moon journaling, gentle prompts, and quiet daily devotion.', edition: 'Clothbound Journal', price: 19, category: 'Book', stock: 80, img: 'https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=400&q=80' },
+  { id: 'p3', name: 'Asana Mastery', desc: 'Illustrated movement and sequencing guide', note: 'Elegant posture maps, alignment notes, and graceful sequences for a grounded home practice.', edition: 'Collector\'s Copy', price: 35, category: 'Book', stock: 40, img: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80' },
+  { id: 'p4', name: 'Premium Yoga Mat', desc: 'Natural rubber, 6mm, non-slip', price: 75, category: 'Item', stock: 30, img: 'https://images.unsplash.com/photo-1601925228685-abd7c8fcbedc?w=400&q=80' },
+  { id: 'p5', name: 'Crystal Singing Bowl', desc: '432Hz healing frequency set', price: 120, category: 'Item', stock: 15, img: 'https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=400&q=80' },
+  { id: 'p6', name: 'Organic Herbal Tea Set', desc: 'Curated Ayurvedic blend collection', price: 45, category: 'Item', stock: 60, img: 'https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?w=400&q=80' },
+];
+
+function getProducts() {
+  return LS.get('ac_products') || defaultProducts;
+}
+
+function getCart() { return LS.get('ac_cart') || []; }
+function setCart(c) { LS.set('ac_cart', c); updateCartUI(); }
+
+function getBookings() { return LS.get('ac_bookings') || []; }
+function getOrders() { return LS.get('ac_orders') || []; }
+function getUsers() { return LS.get('ac_users') || []; }
+function getCurrentUser() { return LS.get('ac_current_user'); }
+
+let adminImageUploadData = '';
+const CURRENCY_SYMBOL = '£';
+const PAYPAL_CONFIG = {
+  clientId: 'YOUR_PAYPAL_CLIENT_ID', // Paste your public PayPal client ID here. Do not put your secret in this file.
+  currency: 'GBP',
+  intent: 'capture',
+};
+
+let paypalSDKPromise = null;
+let bookingPayPalRendered = false;
+let cartPayPalRendered = false;
+let pendingBookingDraft = null;
+let pendingCartSummary = null;
+let adminEditingProductId = null;
+let adminEditingImageValue = '';
+
+function formatCurrency(amount, fractionDigits = 0) {
+  const value = Number(amount) || 0;
+  return `${CURRENCY_SYMBOL}${value.toLocaleString('en-GB', {
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
+  })}`;
+}
+
+function isPayPalConfigured() {
+  return Boolean(PAYPAL_CONFIG.clientId && PAYPAL_CONFIG.clientId !== 'YOUR_PAYPAL_CLIENT_ID');
+}
+
+function loadPayPalSDK() {
+  if (window.paypal) return Promise.resolve(window.paypal);
+  if (paypalSDKPromise) return paypalSDKPromise;
+  if (!isPayPalConfigured()) return Promise.reject(new Error('Missing PayPal client ID.'));
+
+  paypalSDKPromise = new Promise((resolve, reject) => {
+    const existing = document.querySelector('script[data-paypal-sdk="true"]');
+    if (existing) {
+      existing.addEventListener('load', () => resolve(window.paypal));
+      existing.addEventListener('error', () => reject(new Error('PayPal SDK failed to load.')));
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL_CONFIG.clientId)}&currency=${encodeURIComponent(PAYPAL_CONFIG.currency)}&intent=${encodeURIComponent(PAYPAL_CONFIG.intent)}&components=buttons`;
+    script.async = true;
+    script.dataset.paypalSdk = 'true';
+    script.onload = () => {
+      if (window.paypal) resolve(window.paypal);
+      else reject(new Error('PayPal SDK loaded without paypal object.'));
+    };
+    script.onerror = () => reject(new Error('PayPal SDK failed to load.'));
+    document.head.appendChild(script);
+  });
+
+  return paypalSDKPromise;
+}
+
+function setPayPalStatus(id, message, type = '') {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = message;
+  el.className = 'paypal-status';
+  if (type) el.classList.add(type);
+}
+
+function togglePayPalButtonWrap(id, visible) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.toggle('is-hidden', !visible);
+}
+
+function getPayPalCaptureId(details) {
+  return details?.purchase_units?.[0]?.payments?.captures?.[0]?.id || details?.id || '';
+}
+
+function formatDisplayDate(value) {
+  if (!value) return 'Select a date';
+  const parsed = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(parsed.getTime())) return value;
+  return parsed.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+/* ================================================================
+   CURSOR
+================================================================ */
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.transform = `translate(calc(${mx}px - 50%), calc(${my}px - 50%))`;
+});
+
+(function animateRing() {
+  rx += (mx - rx) * 0.15;
+  ry += (my - ry) * 0.15;
+  cursorRing.style.transform = `translate(calc(${rx}px - 50%), calc(${ry}px - 50%))`;
+  requestAnimationFrame(animateRing);
+})();
+
+document.querySelectorAll('a, button, [onclick]').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+});
+
+/* ================================================================
+   SPLASH SCREEN
+================================================================ */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('splash').classList.add('hide');
+    setTimeout(() => document.getElementById('splash').remove(), 1000);
+  }, 2800);
+});
+
+/* ================================================================
+   NAVBAR SCROLL
+================================================================ */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ================================================================
+   MOBILE MENU
+================================================================ */
+function toggleMobileMenu() {
+  const hb = document.getElementById('hamburger');
+  const mm = document.getElementById('mobile-menu');
+  hb.classList.toggle('open');
+  mm.classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+/* ================================================================
+   CANVAS PETALS
+================================================================ */
+(function initPetals() {
+  const canvas = document.getElementById('petals-canvas');
+  const ctx = canvas.getContext('2d');
+  let petals = [];
+  
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  
+  for (let i = 0; i < 25; i++) {
+    petals.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 8 + 4,
+      speedY: Math.random() * 0.6 + 0.2,
+      speedX: (Math.random() - 0.5) * 0.5,
+      rotation: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.03,
+      opacity: Math.random() * 0.5 + 0.1,
+    });
+  }
+  
+  function drawPetal(x, y, size, rotation, opacity) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = '#c9a84c';
+    ctx.beginPath();
+    ctx.moveTo(0, -size);
+    ctx.bezierCurveTo(size * 0.6, -size * 0.4, size * 0.6, size * 0.4, 0, size);
+    ctx.bezierCurveTo(-size * 0.6, size * 0.4, -size * 0.6, -size * 0.4, 0, -size);
+    ctx.fill();
+    ctx.restore();
+  }
+  
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    petals.forEach(p => {
+      p.y += p.speedY;
+      p.x += p.speedX + Math.sin(p.y * 0.01) * 0.3;
+      p.rotation += p.rotSpeed;
+      if (p.y > canvas.height + 20) { p.y = -20; p.x = Math.random() * canvas.width; }
+      drawPetal(p.x, p.y, p.size, p.rotation, p.opacity);
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* ================================================================
+   TYPING EFFECT
+================================================================ */
+(function typeHero() {
+  const el = document.getElementById('typed-text');
+  const texts = ['Transform Your Soul.', 'Discover Your Practice.', 'Find Your Stillness.'];
+  let textIdx = 0, charIdx = 0, deleting = false;
+  
+  function type() {
+    const current = texts[textIdx];
+    if (!deleting) {
+      el.textContent = current.slice(0, charIdx + 1);
+      charIdx++;
+      if (charIdx === current.length) { deleting = true; setTimeout(type, 2500); return; }
+    } else {
+      el.textContent = current.slice(0, charIdx - 1);
+      charIdx--;
+      if (charIdx === 0) { deleting = false; textIdx = (textIdx + 1) % texts.length; }
+    }
+    setTimeout(type, deleting ? 50 : 100);
+  }
+  
+  setTimeout(type, 3200);
+})();
+
+/* ================================================================
+   SCROLL REVEAL (IntersectionObserver)
+================================================================ */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('revealed'); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ================================================================
+   COUNTER ANIMATION
+================================================================ */
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.stat-num[data-target]').forEach(el => {
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        let count = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          count = Math.min(count + step, target);
+          el.textContent = Math.floor(count) + suffix;
+          if (count >= target) { el.textContent = target + suffix; clearInterval(timer); }
+        }, 25);
+        delete el.dataset.target;
+      });
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.stats-row').forEach(el => counterObserver.observe(el));
+
+/* ================================================================
+   BOOKING MODAL
+================================================================ */
+function getBookingTotal() {
+  return (parseInt(document.getElementById('b-people').value, 10) || 1) * 500;
+}
+
+function getBookingFormData() {
+  return {
+    name: document.getElementById('b-name').value.trim(),
+    email: document.getElementById('b-email').value.trim(),
+    phone: document.getElementById('b-phone').value.trim(),
+    retreat: document.getElementById('b-retreat').value,
+    date: document.getElementById('b-date').value,
+    people: parseInt(document.getElementById('b-people').value, 10) || 1,
+    total: getBookingTotal(),
+  };
+}
+
+function validateBookingForm(showErrors = true) {
+  let valid = true;
+  const fields = [
+    ['fg-bname', 'b-name', v => v.trim().length > 1],
+    ['fg-bemail', 'b-email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],
+    ['fg-bphone', 'b-phone', v => v.trim().length > 5],
+    ['fg-bretreat', 'b-retreat', v => v !== ''],
+    ['fg-bdate', 'b-date', v => v !== ''],
+  ];
+
+  fields.forEach(([fg, id, test]) => {
+    const el = document.getElementById(fg);
+    const val = document.getElementById(id).value;
+    const invalid = !test(val);
+    if (showErrors && el) el.classList.toggle('error', invalid);
+    if (invalid) valid = false;
+  });
+
+  return valid;
+}
+
+function updateBookingSummary() {
+  const data = getBookingFormData();
+  document.getElementById('booking-summary-retreat').textContent = data.retreat || 'Choose a retreat';
+  document.getElementById('booking-summary-date').textContent = formatDisplayDate(data.date);
+  document.getElementById('booking-summary-people').textContent = `${data.people} ${data.people === 1 ? 'person' : 'people'}`;
+  document.getElementById('booking-summary-total').textContent = formatCurrency(data.total);
+}
+
+function buildBookingDraft() {
+  return {
+    id: 'BK' + Date.now(),
+    ...getBookingFormData(),
+    createdAt: new Date().toISOString(),
+    paymentMethod: 'PayPal',
+  };
+}
+
+function buildBookingPurchaseUnit(booking) {
+  return {
+    custom_id: booking.id,
+    description: booking.retreat,
+    amount: {
+      currency_code: PAYPAL_CONFIG.currency,
+      value: booking.total.toFixed(2),
+    },
+  };
+}
+
+async function finalizeBookingPayment(orderData, captureDetails) {
+  const booking = {
+    ...(pendingBookingDraft || buildBookingDraft()),
+    paypalOrderId: orderData.orderID || captureDetails?.id || '',
+    paypalCaptureId: getPayPalCaptureId(captureDetails),
+    payerEmail: captureDetails?.payer?.email_address || '',
+    paymentStatus: captureDetails?.status || 'COMPLETED',
+  };
+  const bookings = getBookings();
+  bookings.push(booking);
+
+  if (!LS.set('ac_bookings', bookings)) {
+    setPayPalStatus('booking-paypal-status', 'PayPal approved the payment, but the booking could not be saved in this browser.', 'error');
+    showToast('Payment approved, but booking storage failed in this browser.', 'error');
+    pendingBookingDraft = null;
+    return;
+  }
+
+  document.getElementById('booking-form-wrap').style.display = 'none';
+  document.getElementById('booking-success').classList.add('show');
+  document.getElementById('confirmation-num').textContent = `REF: ${booking.id} · PayPal ${booking.paypalCaptureId || booking.paypalOrderId}`;
+  setPayPalStatus('booking-paypal-status', 'Booking payment approved.', 'success');
+  showToast('Retreat booked and paid with PayPal.', 'success');
+
+  pendingBookingDraft = null;
+  if (getCurrentUser()) renderDashboard();
+}
+
+async function renderBookingPayPalButtons() {
+  updateBookingSummary();
+
+  if (!isPayPalConfigured()) {
+    togglePayPalButtonWrap('booking-paypal-button-wrap', false);
+    setPayPalStatus('booking-paypal-status', 'Paste your PayPal client ID into PAYPAL_CONFIG.clientId to enable live booking payments.', 'warning');
+    return;
+  }
+
+  togglePayPalButtonWrap('booking-paypal-button-wrap', true);
+
+  if (bookingPayPalRendered) {
+    setPayPalStatus('booking-paypal-status', 'Pay securely with PayPal below.', 'success');
+    return;
+  }
+
+  setPayPalStatus('booking-paypal-status', 'Loading PayPal checkout...', '');
+
+  try {
+    const paypal = await loadPayPalSDK();
+    const buttons = paypal.Buttons({
+      style: {
+        layout: 'vertical',
+        color: 'gold',
+        shape: 'pill',
+        label: 'paypal',
+        height: 48,
+        tagline: false,
+      },
+      onClick(data, actions) {
+        if (!validateBookingForm(true)) {
+          setPayPalStatus('booking-paypal-status', 'Complete the booking form before continuing to PayPal.', 'error');
+          showToast('Please complete your booking details first.', 'error');
+          return actions.reject();
+        }
+
+        pendingBookingDraft = buildBookingDraft();
+        setPayPalStatus('booking-paypal-status', 'Opening PayPal for secure approval...', '');
+        return actions.resolve();
+      },
+      createOrder(data, actions) {
+        const booking = pendingBookingDraft || buildBookingDraft();
+        return actions.order.create({
+          intent: PAYPAL_CONFIG.intent.toUpperCase(),
+          purchase_units: [buildBookingPurchaseUnit(booking)],
+        });
+      },
+      async onApprove(data, actions) {
+        setPayPalStatus('booking-paypal-status', 'Confirming your PayPal payment...', '');
+        const captureDetails = await actions.order.capture();
+        await finalizeBookingPayment(data, captureDetails);
+      },
+      onCancel() {
+        pendingBookingDraft = null;
+        setPayPalStatus('booking-paypal-status', 'Payment cancelled. You can try again whenever you are ready.', 'warning');
+        showToast('PayPal payment was cancelled.', 'error');
+      },
+      onError(error) {
+        console.error('Booking PayPal error', error);
+        pendingBookingDraft = null;
+        setPayPalStatus('booking-paypal-status', 'PayPal could not complete the booking right now. Please try again.', 'error');
+        showToast('PayPal checkout failed. Please try again.', 'error');
+      },
+    });
+
+    if (typeof buttons.isEligible === 'function' && !buttons.isEligible()) {
+      togglePayPalButtonWrap('booking-paypal-button-wrap', false);
+      setPayPalStatus('booking-paypal-status', 'PayPal is not available for this browser or buyer location.', 'warning');
+      return;
+    }
+
+    document.getElementById('booking-paypal-buttons').innerHTML = '';
+    await buttons.render('#booking-paypal-buttons');
+    bookingPayPalRendered = true;
+    setPayPalStatus('booking-paypal-status', 'Pay securely with PayPal below.', 'success');
+  } catch (error) {
+    console.error('Failed to load booking PayPal buttons', error);
+    paypalSDKPromise = null;
+    togglePayPalButtonWrap('booking-paypal-button-wrap', false);
+    setPayPalStatus('booking-paypal-status', 'PayPal failed to load. Check your client ID and try again.', 'error');
+  }
+}
+
+function openBookingModal(retreat) {
+  const modal = document.getElementById('booking-modal');
+  document.getElementById('booking-form-wrap').style.display = 'block';
+  document.getElementById('booking-success').classList.remove('show');
+  document.getElementById('booking-form').reset();
+  pendingBookingDraft = null;
+  
+  if (retreat) {
+    const sel = document.getElementById('b-retreat');
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].text === retreat) { sel.selectedIndex = i; break; }
+    }
+  }
+  
+  const user = getCurrentUser();
+  if (user) {
+    document.getElementById('b-name').value = user.name || '';
+    document.getElementById('b-email').value = user.email || '';
+  }
+  updateBookingPrice();
+  clearFormErrors('booking-form');
+  renderBookingPayPalButtons();
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function updateBookingPrice() {
+  const total = getBookingTotal();
+  document.getElementById('booking-price-display').textContent = formatCurrency(total);
+  updateBookingSummary();
+}
+
+function submitBooking(e) {
+  e.preventDefault();
+  if (!validateBookingForm(true)) {
+    setPayPalStatus('booking-paypal-status', 'Complete the booking form before continuing to PayPal.', 'error');
+    showToast('Please complete your booking details first.', 'error');
+    return;
+  }
+
+  if (!isPayPalConfigured()) {
+    setPayPalStatus('booking-paypal-status', 'Paste your PayPal client ID into PAYPAL_CONFIG.clientId to activate checkout.', 'warning');
+    showToast('Add your PayPal client ID to enable booking payments.', 'error');
+    return;
+  }
+
+  const buttonContainer = document.getElementById('booking-paypal-buttons');
+  if (buttonContainer) buttonContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setPayPalStatus('booking-paypal-status', 'Use the PayPal button below to finish the booking.', 'success');
+  showToast('Continue with the PayPal button below to confirm the booking.', 'info');
+}
+
+/* ================================================================
+   AUTH
+================================================================ */
+function switchAuthTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+  const idx = tab === 'login' ? 0 : 1;
+  document.querySelectorAll('.auth-tab')[idx].classList.add('active');
+  document.getElementById(tab === 'login' ? 'login-form' : 'register-form').classList.add('active');
+}
+
+function handleLogin() {
+  let valid = true;
+  const email = document.getElementById('l-email').value;
+  const pass = document.getElementById('l-pass').value;
+  
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    document.getElementById('fg-lemail').classList.add('error'); valid = false;
+  } else document.getElementById('fg-lemail').classList.remove('error');
+  
+  if (!pass) {
+    document.getElementById('fg-lpass').classList.add('error'); valid = false;
+  } else document.getElementById('fg-lpass').classList.remove('error');
+  
+  if (!valid) return;
+  
+  const users = getUsers();
+  const user = users.find(u => u.email === email && u.password === pass);
+  if (!user) { showToast('Invalid email or password.', 'error'); return; }
+  
+  loginUser(user);
+}
+
+function handleRegister() {
+  let valid = true;
+  const name = document.getElementById('r-name').value;
+  const email = document.getElementById('r-email').value;
+  const pass = document.getElementById('r-pass').value;
+  const pass2 = document.getElementById('r-pass2').value;
+  const terms = document.getElementById('r-terms').checked;
+  
+  if (name.trim().length < 2) { document.getElementById('fg-rname').classList.add('error'); valid = false; }
+  else document.getElementById('fg-rname').classList.remove('error');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('fg-remail').classList.add('error'); valid = false; }
+  else document.getElementById('fg-remail').classList.remove('error');
+  if (pass.length < 8) { document.getElementById('fg-rpass').classList.add('error'); valid = false; }
+  else document.getElementById('fg-rpass').classList.remove('error');
+  if (pass !== pass2) { document.getElementById('fg-rpass2').classList.add('error'); valid = false; }
+  else document.getElementById('fg-rpass2').classList.remove('error');
+  if (!valid) return;
+  if (!terms) { showToast('Please agree to the Terms & Conditions.', 'error'); return; }
+  
+  const users = getUsers();
+  if (users.find(u => u.email === email)) { showToast('An account with this email already exists.', 'error'); return; }
+  
+  const user = { id: 'U' + Date.now(), name: name.trim(), email, password: pass, joinedAt: new Date().toISOString() };
+  users.push(user);
+  LS.set('ac_users', users);
+  loginUser(user);
+}
+
+function loginUser(user) {
+  LS.set('ac_current_user', user);
+  showToast(`Welcome, ${user.name}! ✦`, 'success');
+  updateAuthUI();
+}
+
+function handleLogout() {
+  localStorage.removeItem('ac_current_user');
+  updateAuthUI();
+  showToast('You have been signed out.', 'success');
+}
+
+function updateAuthUI() {
+  const user = getCurrentUser();
+  const authSection = document.getElementById('auth');
+  const dashSection = document.getElementById('dashboard');
+  const navBtn = document.getElementById('nav-auth-btn');
+  
+  if (user) {
+    authSection.style.display = 'none';
+    dashSection.classList.add('show');
+    document.getElementById('dash-user-name').textContent = user.name.split(' ')[0];
+    document.getElementById('profile-name').value = user.name;
+    document.getElementById('profile-email').value = user.email;
+    navBtn.textContent = user.name.split(' ')[0];
+    navBtn.href = '#dashboard';
+    renderDashboard();
+  } else {
+    authSection.style.display = '';
+    dashSection.classList.remove('show');
+    navBtn.textContent = 'Sign In';
+    navBtn.href = '#auth';
+  }
+}
+
+function renderDashboard() {
+  const user = getCurrentUser();
+  if (!user) return;
+  
+  // Bookings
+  const bookings = getBookings().filter(b => b.email === user.email);
+  const bc = document.getElementById('dash-bookings-content');
+  if (!bookings.length) { bc.innerHTML = '<div class="dash-empty">No retreat bookings yet. Your next adventure awaits.</div>'; }
+  else {
+    bc.innerHTML = `<div style="overflow-x:auto"><table class="dash-table">
+      <thead><tr><th>Retreat</th><th>Date</th><th>People</th><th>Total</th><th>Ref</th></tr></thead>
+      <tbody>${bookings.map(b=>`<tr><td>${b.retreat}</td><td>${b.date}</td><td>${b.people}</td><td>${formatCurrency(b.total)}</td><td style="color:var(--gold);font-size:0.75rem">${b.id}</td></tr>`).join('')}</tbody>
+    </table></div>`;
+  }
+  
+  // Orders
+  const orders = getOrders().filter(o => o.userId === user.id);
+  const oc = document.getElementById('dash-orders-content');
+  if (!orders.length) { oc.innerHTML = '<div class="dash-empty">No orders yet. Visit the Sacred Store to begin.</div>'; }
+  else {
+    oc.innerHTML = `<div style="overflow-x:auto"><table class="dash-table">
+      <thead><tr><th>Order ID</th><th>Items</th><th>Total</th><th>Date</th></tr></thead>
+      <tbody>${orders.map(o=>`<tr><td style="color:var(--gold);font-size:0.75rem">${o.id}</td><td>${o.items.map(i=>i.name).join(', ')}</td><td>${formatCurrency(o.total, 2)}</td><td>${new Date(o.date).toLocaleDateString()}</td></tr>`).join('')}</tbody>
+    </table></div>`;
+  }
+}
+
+function switchDashTab(tab) {
+  document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.dash-panel').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('dash-' + tab).classList.add('active');
+}
+
+function saveProfile() {
+  const user = getCurrentUser();
+  if (!user) return;
+  user.name = document.getElementById('profile-name').value;
+  user.email = document.getElementById('profile-email').value;
+  LS.set('ac_current_user', user);
+  const users = getUsers();
+  const idx = users.findIndex(u => u.id === user.id);
+  if (idx > -1) { users[idx] = { ...users[idx], name: user.name, email: user.email }; LS.set('ac_users', users); }
+  showToast('Profile updated successfully.', 'success');
+  updateAuthUI();
+}
+
+/* ================================================================
+   SHOP
+================================================================ */
+function renderShop() {
+  const products = getProducts();
+  const grid = document.getElementById('shop-grid');
+  grid.innerHTML = products.map(p => `
+    <div class="product-card reveal ${p.category === 'Book' ? 'is-book' : ''}">
+      <div class="product-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <div class="product-category">${p.category}</div>
+        ${p.edition ? `<div class="product-chip">${p.edition}</div>` : ''}
+      </div>
+      <div class="product-body">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        ${p.note ? `<div class="product-note">${p.note}</div>` : ''}
+        <div class="product-footer">
+          <div class="product-price">${formatCurrency(p.price)}</div>
+          <button class="btn-add-cart" onclick="addToCart('${p.id}', this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  
+  // Observe new cards
+  grid.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+}
+
+function addToCart(productId, btn) {
+  const products = getProducts();
+  const product = products.find(p => p.id === productId);
+  if (!product) return;
+  
+  const cart = getCart();
+  const existing = cart.find(i => i.id === productId);
+  if (existing) existing.qty++;
+  else cart.push({ id: product.id, name: product.name, price: product.price, img: product.img, qty: 1 });
+  setCart(cart);
+  
+  if (btn) {
+    btn.textContent = '✓ Added!';
+    btn.classList.add('adding');
+    setTimeout(() => { btn.textContent = 'Add to Cart'; btn.classList.remove('adding'); }, 1500);
+  }
+  showToast(`${product.name} added to cart ✦`);
+}
+
+function updateCartUI() {
+  const cart = getCart();
+  const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+  const badge = document.getElementById('cart-badge');
+  badge.textContent = totalItems;
+  badge.classList.toggle('show', totalItems > 0);
+  
+  const list = document.getElementById('cart-items-list');
+  if (!cart.length) {
+    list.innerHTML = '<div class="cart-empty-msg">Your cart is empty.<br><small>Add something sacred.</small></div>';
+    document.getElementById('cart-total').textContent = formatCurrency(0);
+    document.getElementById('cart-checkout-panel').classList.remove('show');
+    updateCartCheckoutSummary();
+    return;
+  }
+  
+  list.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-img"><img src="${item.img}" alt="${item.name}" style="height:60px;border-radius:4px;"></div>
+      <div style="flex:1">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${formatCurrency(item.price * item.qty, 2)}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="updateCartQty('${item.id}', -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="updateCartQty('${item.id}', 1)">+</button>
+        </div>
+      </div>
+      <button class="cart-remove" onclick="removeFromCart('${item.id}')">Remove</button>
+    </div>
+  `).join('');
+  
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cart-total').textContent = formatCurrency(total, 2);
+  updateCartCheckoutSummary();
+}
+
+function updateCartQty(id, delta) {
+  const cart = getCart();
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) { setCart(cart.filter(i => i.id !== id)); return; }
+  setCart(cart);
+}
+
+function removeFromCart(id) {
+  setCart(getCart().filter(i => i.id !== id));
+  showToast('Item removed from cart.');
+}
+
+function toggleCart() {
+  document.getElementById('cart-drawer').classList.toggle('open');
+  document.getElementById('cart-overlay').classList.toggle('open');
+  document.getElementById('cart-checkout-panel').classList.remove('show');
+}
+
+function getCartSnapshot() {
+  const items = getCart();
+  const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const itemCount = items.reduce((sum, item) => sum + item.qty, 0);
+  return { items, total, itemCount };
+}
+
+function updateCartCheckoutSummary() {
+  const summary = getCartSnapshot();
+  const itemsEl = document.getElementById('cart-summary-items');
+  const totalEl = document.getElementById('cart-summary-total');
+  if (itemsEl) itemsEl.textContent = `${summary.itemCount} ${summary.itemCount === 1 ? 'item' : 'items'}`;
+  if (totalEl) totalEl.textContent = formatCurrency(summary.total, 2);
+}
+
+function buildCartPurchaseUnit(summary) {
+  return {
+    description: 'Natasha Collective shop order',
+    amount: {
+      currency_code: PAYPAL_CONFIG.currency,
+      value: summary.total.toFixed(2),
+      breakdown: {
+        item_total: {
+          currency_code: PAYPAL_CONFIG.currency,
+          value: summary.total.toFixed(2),
+        },
+      },
+    },
+    items: summary.items.map(item => ({
+      name: item.name.slice(0, 120),
+      quantity: String(item.qty),
+      unit_amount: {
+        currency_code: PAYPAL_CONFIG.currency,
+        value: Number(item.price).toFixed(2),
+      },
+      category: 'PHYSICAL_GOODS',
+    })),
+  };
+}
+
+async function finalizeCartPayment(orderData, captureDetails) {
+  const summary = pendingCartSummary || getCartSnapshot();
+  const user = getCurrentUser();
+  const order = {
+    id: 'ORD' + Date.now(),
+    userId: user ? user.id : 'guest',
+    items: summary.items,
+    total: summary.total.toFixed(2),
+    date: new Date().toISOString(),
+    paymentMethod: 'PayPal',
+    paypalOrderId: orderData.orderID || captureDetails?.id || '',
+    paypalCaptureId: getPayPalCaptureId(captureDetails),
+    payerEmail: captureDetails?.payer?.email_address || user?.email || '',
+    paymentStatus: captureDetails?.status || 'COMPLETED',
+  };
+
+  const orders = getOrders();
+  orders.push(order);
+
+  if (!LS.set('ac_orders', orders)) {
+    setPayPalStatus('cart-paypal-status', 'PayPal approved the payment, but the order could not be saved in this browser.', 'error');
+    showToast('Payment approved, but the order could not be saved locally.', 'error');
+    pendingCartSummary = null;
+    return;
+  }
+
+  pendingCartSummary = null;
+  setCart([]);
+  toggleCart();
+  showToast(`Order ${order.id} confirmed via PayPal ✦`, 'success');
+  if (user) renderDashboard();
+}
+
+async function renderCartPayPalButtons() {
+  updateCartCheckoutSummary();
+
+  if (!isPayPalConfigured()) {
+    togglePayPalButtonWrap('cart-paypal-button-wrap', false);
+    setPayPalStatus('cart-paypal-status', 'Paste your PayPal client ID into PAYPAL_CONFIG.clientId to enable live shop checkout.', 'warning');
+    return;
+  }
+
+  togglePayPalButtonWrap('cart-paypal-button-wrap', true);
+
+  if (cartPayPalRendered) {
+    setPayPalStatus('cart-paypal-status', 'Pay securely with PayPal below.', 'success');
+    return;
+  }
+
+  setPayPalStatus('cart-paypal-status', 'Loading PayPal checkout...', '');
+
+  try {
+    const paypal = await loadPayPalSDK();
+    const buttons = paypal.Buttons({
+      style: {
+        layout: 'vertical',
+        color: 'gold',
+        shape: 'pill',
+        label: 'paypal',
+        height: 48,
+        tagline: false,
+      },
+      onClick(data, actions) {
+        const summary = getCartSnapshot();
+        if (!summary.items.length) {
+          setPayPalStatus('cart-paypal-status', 'Your cart is empty.', 'error');
+          showToast('Your cart is empty.', 'error');
+          return actions.reject();
+        }
+
+        pendingCartSummary = summary;
+        setPayPalStatus('cart-paypal-status', 'Opening PayPal for secure approval...', '');
+        return actions.resolve();
+      },
+      createOrder(data, actions) {
+        const summary = pendingCartSummary || getCartSnapshot();
+        return actions.order.create({
+          intent: PAYPAL_CONFIG.intent.toUpperCase(),
+          purchase_units: [buildCartPurchaseUnit(summary)],
+        });
+      },
+      async onApprove(data, actions) {
+        setPayPalStatus('cart-paypal-status', 'Confirming your PayPal payment...', '');
+        const captureDetails = await actions.order.capture();
+        await finalizeCartPayment(data, captureDetails);
+      },
+      onCancel() {
+        pendingCartSummary = null;
+        setPayPalStatus('cart-paypal-status', 'Payment cancelled. The basket is still here for you.', 'warning');
+        showToast('PayPal payment was cancelled.', 'error');
+      },
+      onError(error) {
+        console.error('Cart PayPal error', error);
+        pendingCartSummary = null;
+        setPayPalStatus('cart-paypal-status', 'PayPal could not complete checkout right now. Please try again.', 'error');
+        showToast('PayPal checkout failed. Please try again.', 'error');
+      },
+    });
+
+    if (typeof buttons.isEligible === 'function' && !buttons.isEligible()) {
+      togglePayPalButtonWrap('cart-paypal-button-wrap', false);
+      setPayPalStatus('cart-paypal-status', 'PayPal is not available for this browser or buyer location.', 'warning');
+      return;
+    }
+
+    document.getElementById('cart-paypal-buttons').innerHTML = '';
+    await buttons.render('#cart-paypal-buttons');
+    cartPayPalRendered = true;
+    setPayPalStatus('cart-paypal-status', 'Pay securely with PayPal below.', 'success');
+  } catch (error) {
+    console.error('Failed to load cart PayPal buttons', error);
+    paypalSDKPromise = null;
+    togglePayPalButtonWrap('cart-paypal-button-wrap', false);
+    setPayPalStatus('cart-paypal-status', 'PayPal failed to load. Check your client ID and try again.', 'error');
+  }
+}
+
+function showCartCheckout() {
+  const cart = getCart();
+  if (!cart.length) { showToast('Your cart is empty.', 'error'); return; }
+  document.getElementById('cart-checkout-panel').classList.add('show');
+  renderCartPayPalButtons();
+  document.getElementById('cart-checkout-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function processCartCheckout() {
+  showToast('Use the PayPal button to complete checkout.', 'info');
+}
+
+/* ================================================================
+   TESTIMONIALS CAROUSEL
+================================================================ */
+let tetiCurrent = 0;
+const tetiTotal = 3;
+
+function goToSlide(idx) {
+  tetiCurrent = idx;
+  document.getElementById('testi-track').style.transform = `translateX(-${idx * 100}%)`;
+  document.querySelectorAll('.testi-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+}
+
+setInterval(() => { goToSlide((tetiCurrent + 1) % tetiTotal); }, 5000);
+
+/* ================================================================
+   GALLERY LIGHTBOX
+================================================================ */
+function openLightbox(src) {
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightbox-img').src = src;
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ================================================================
+   CONTACT FORM
+================================================================ */
+function submitContact(e) {
+  e.preventDefault();
+  let valid = true;
+  [['fg-cname','c-name',v=>v.trim().length>1],['fg-cemail','c-email',v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],['fg-csubject','c-subject',v=>v.trim().length>1]].forEach(([fg,id,test]) => {
+    const v = document.getElementById(id).value;
+    document.getElementById(fg).classList.toggle('error', !test(v));
+    if (!test(v)) valid = false;
+  });
+  if (!valid) return;
+  e.target.reset();
+  showToast('Message sent! We will be in touch soon. ✦', 'success');
+}
+
+/* ================================================================
+   NEWSLETTER
+================================================================ */
+function subscribeNewsletter() {
+  const email = document.getElementById('newsletter-email').value;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Please enter a valid email.', 'error'); return; }
+  document.getElementById('newsletter-email').value = '';
+  showToast('You have joined our sacred community ✦', 'success');
+}
+
+/* ================================================================
+   MODAL HELPERS
+================================================================ */
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function handleModalBackdropClick(e, id) {
+  if (e.target === document.getElementById(id)) closeModal(id);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => { m.classList.remove('open'); });
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+
+/* ================================================================
+   ADMIN PANEL
+================================================================ */
+function openAdminLogin() {
+  document.getElementById('admin-pass-input').value = '';
+  document.getElementById('admin-login-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function checkAdminLogin() {
+  const pass = document.getElementById('admin-pass-input').value;
+  if (pass === 'yoga2025admin') {
+    closeModal('admin-login-modal');
+    openAdminPanel();
+  } else { showToast('Incorrect password.', 'error'); }
+}
+
+function openAdminPanel() {
+  resetAdminProductForm();
+  populateAdminPanels();
+  setAdminTab('add-product');
+  document.getElementById('admin-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function setAdminTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.adminTab === tab);
+  });
+  document.querySelectorAll('.admin-panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'admin-' + tab);
+  });
+}
+
+function switchAdminTab(tab) {
+  setAdminTab(tab);
+  if (tab !== 'add-product') populateAdminPanels();
+}
+
+function setAdminImagePreview(src, meta = '') {
+  const preview = document.getElementById('ap-img-preview');
+  const metaEl = document.getElementById('ap-img-meta');
+  if (!preview || !metaEl) return;
+
+  preview.replaceChildren();
+
+  if (src) {
+    preview.classList.remove('empty');
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = 'Selected product preview';
+    preview.appendChild(img);
+  } else {
+    preview.classList.add('empty');
+    const message = document.createElement('span');
+    message.textContent = 'No image selected yet.';
+    preview.appendChild(message);
+  }
+
+  metaEl.textContent = meta;
+}
+
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error || new Error('File could not be read.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+function formatFileSize(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function handleAdminImageUrlInput() {
+  if (adminImageUploadData) return;
+
+  const urlInput = document.getElementById('ap-img');
+  if (urlInput.disabled) return;
+  refreshAdminImagePreviewFromInputs();
+}
+
+async function handleAdminImageFileChange(event) {
+  const file = event.target.files && event.target.files[0];
+  const urlInput = document.getElementById('ap-img');
+  if (!file) {
+    adminImageUploadData = '';
+    if (urlInput) urlInput.disabled = false;
+    refreshAdminImagePreviewFromInputs();
+    return;
+  }
+
+  if (!file.type.startsWith('image/')) {
+    showToast('Please choose an image file.', 'error');
+    event.target.value = '';
+    adminImageUploadData = '';
+    if (urlInput) urlInput.disabled = false;
+    refreshAdminImagePreviewFromInputs();
+    return;
+  }
+
+  const maxFileSize = 1.5 * 1024 * 1024;
+  if (file.size > maxFileSize) {
+    showToast('Image is too large. Please use a file under 1.5 MB.', 'error');
+    event.target.value = '';
+    adminImageUploadData = '';
+    if (urlInput) urlInput.disabled = false;
+    refreshAdminImagePreviewFromInputs();
+    return;
+  }
+
+  try {
+    if (urlInput) urlInput.disabled = true;
+    adminImageUploadData = await readFileAsDataUrl(file);
+    setAdminImagePreview(adminImageUploadData, `${file.name} • ${formatFileSize(file.size)}`);
+  } catch (error) {
+    console.error('Image upload failed', error);
+    showToast('That image could not be loaded.', 'error');
+    event.target.value = '';
+    adminImageUploadData = '';
+    if (urlInput) urlInput.disabled = false;
+    refreshAdminImagePreviewFromInputs();
+  }
+}
+
+function clearAdminImageFile() {
+  adminImageUploadData = '';
+  const fileInput = document.getElementById('ap-img-file');
+  const urlInput = document.getElementById('ap-img');
+  if (fileInput) fileInput.value = '';
+  if (urlInput) urlInput.disabled = false;
+  refreshAdminImagePreviewFromInputs();
+}
+
+function refreshAdminImagePreviewFromInputs() {
+  const urlInput = document.getElementById('ap-img');
+  if (!urlInput) return;
+
+  const url = urlInput.value.trim();
+  if (url) {
+    if (!urlInput.checkValidity()) {
+      setAdminImagePreview('', 'Enter a full image URL to preview it.');
+      return;
+    }
+    setAdminImagePreview(url, 'Previewing image from URL.');
+    return;
+  }
+
+  if (adminEditingImageValue) {
+    setAdminImagePreview(adminEditingImageValue, 'Using the currently saved product image.');
+    return;
+  }
+
+  setAdminImagePreview('', '');
+}
+
+function updateAdminProductFormMode(productName = '') {
+  const isEditing = Boolean(adminEditingProductId);
+  const title = document.getElementById('admin-product-form-title');
+  const subtitle = document.getElementById('admin-product-form-subtitle');
+  const submitBtn = document.getElementById('admin-product-submit-btn');
+  const cancelBtn = document.getElementById('admin-product-cancel-btn');
+
+  if (title) title.textContent = isEditing ? 'Edit Product' : 'Add Product';
+  if (subtitle) subtitle.textContent = isEditing
+    ? `Updating ${productName || 'this product'}. Change the details below, then save your edits.`
+    : 'Create a new product for the Natasha store.';
+  if (submitBtn) submitBtn.textContent = isEditing ? 'Save Changes' : 'Add Product';
+  if (cancelBtn) cancelBtn.style.display = isEditing ? 'inline-flex' : 'none';
+}
+
+function resetAdminProductForm() {
+  const form = document.getElementById('admin-product-form');
+  const fileInput = document.getElementById('ap-img-file');
+  const urlInput = document.getElementById('ap-img');
+
+  adminEditingProductId = null;
+  adminEditingImageValue = '';
+  adminImageUploadData = '';
+
+  if (form) form.reset();
+  if (fileInput) fileInput.value = '';
+  if (urlInput) urlInput.disabled = false;
+
+  setAdminImagePreview('', '');
+  updateAdminProductFormMode();
+}
+
+function cancelAdminProductEdit() {
+  resetAdminProductForm();
+  showToast('Edit cancelled.', 'success');
+}
+
+function startAdminProductEdit(id) {
+  const product = getProducts().find(p => p.id === id);
+  if (!product) {
+    showToast('Product could not be found.', 'error');
+    return;
+  }
+
+  const form = document.getElementById('admin-product-form');
+  const fileInput = document.getElementById('ap-img-file');
+  const urlInput = document.getElementById('ap-img');
+
+  if (form) form.reset();
+
+  adminEditingProductId = product.id;
+  adminEditingImageValue = product.img || '';
+  adminImageUploadData = '';
+
+  document.getElementById('ap-name').value = product.name || '';
+  document.getElementById('ap-price').value = product.price ?? '';
+  document.getElementById('ap-desc').value = product.desc || '';
+  document.getElementById('ap-category').value = product.category || 'Book';
+  document.getElementById('ap-stock').value = product.stock ?? 0;
+
+  if (fileInput) fileInput.value = '';
+  if (urlInput) {
+    urlInput.disabled = false;
+    urlInput.value = /^https?:\/\//i.test(adminEditingImageValue) ? adminEditingImageValue : '';
+  }
+
+  refreshAdminImagePreviewFromInputs();
+  updateAdminProductFormMode(product.name);
+  setAdminTab('add-product');
+  document.getElementById('admin-add-product').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  showToast(`Editing ${product.name}.`, 'success');
+}
+
+function adminAddProduct(e) {
+  e.preventDefault();
+
+  const products = getProducts();
+  const existingProduct = adminEditingProductId ? products.find(p => p.id === adminEditingProductId) : null;
+  const imageUrl = document.getElementById('ap-img').value.trim();
+  const p = {
+    ...(existingProduct || {}),
+    id: existingProduct ? existingProduct.id : 'p' + Date.now(),
+    name: document.getElementById('ap-name').value,
+    price: parseFloat(document.getElementById('ap-price').value),
+    desc: document.getElementById('ap-desc').value,
+    category: document.getElementById('ap-category').value,
+    stock: parseInt(document.getElementById('ap-stock').value),
+    img: adminImageUploadData || imageUrl || adminEditingImageValue || existingProduct?.img || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&q=80',
+  };
+  const nextProducts = existingProduct
+    ? products.map(product => product.id === existingProduct.id ? p : product)
+    : [...products, p];
+  if (!LS.set('ac_products', nextProducts)) {
+    showToast('Image could not be saved. Try a smaller file or use an image URL.', 'error');
+    return;
+  }
+
+  const wasEditing = Boolean(existingProduct);
+  renderShop();
+  populateAdminPanels();
+  resetAdminProductForm();
+  if (wasEditing) setAdminTab('manage-products');
+  showToast(wasEditing ? `${p.name} updated successfully.` : `${p.name} added to store ✦`, 'success');
+}
+
+function adminDeleteProduct(id) {
+  const products = getProducts().filter(p => p.id !== id);
+  LS.set('ac_products', products);
+  if (adminEditingProductId === id) resetAdminProductForm();
+  renderShop();
+  populateAdminPanels();
+  showToast('Product deleted.', 'success');
+}
+
+function populateAdminPanels() {
+  const products = getProducts();
+  document.getElementById('admin-products-tbody').innerHTML = products.map(p => `
+    <tr><td>${p.name}</td><td>${formatCurrency(p.price)}</td><td>${p.category}</td><td>${p.stock}</td>
+    <td><button class="btn-edit" onclick="startAdminProductEdit('${p.id}')">Edit</button> <button class="btn-danger" onclick="adminDeleteProduct('${p.id}')">Delete</button></td></tr>
+  `).join('') || '<tr><td colspan="5" style="text-align:center;color:rgba(245,240,232,0.3);padding:1.5rem">No products.</td></tr>';
+  
+  const bookings = getBookings();
+  document.getElementById('admin-bookings-tbody').innerHTML = bookings.map(b => `
+    <tr><td>${b.name}</td><td>${b.email}</td><td>${b.retreat}</td><td>${b.date}</td><td>${b.people}</td><td>${formatCurrency(b.total)}</td></tr>
+  `).join('') || '<tr><td colspan="6" style="text-align:center;color:rgba(245,240,232,0.3);padding:1.5rem">No bookings yet.</td></tr>';
+  
+  const orders = getOrders();
+  document.getElementById('admin-orders-tbody').innerHTML = orders.map(o => `
+    <tr><td style="color:var(--gold);font-size:0.75rem">${o.id}</td><td>${o.userId}</td><td>${o.items.map(i=>i.name).join(', ')}</td><td>${formatCurrency(o.total, 2)}</td><td>${new Date(o.date).toLocaleDateString()}</td></tr>
+  `).join('') || '<tr><td colspan="5" style="text-align:center;color:rgba(245,240,232,0.3);padding:1.5rem">No orders yet.</td></tr>';
+  
+  const users = getUsers();
+  document.getElementById('admin-users-tbody').innerHTML = users.map(u => `
+    <tr><td>${u.name}</td><td>${u.email}</td><td>${new Date(u.joinedAt).toLocaleDateString()}</td></tr>
+  `).join('') || '<tr><td colspan="3" style="text-align:center;color:rgba(245,240,232,0.3);padding:1.5rem">No registered users.</td></tr>';
+}
+
+/* ================================================================
+   TOAST SYSTEM
+================================================================ */
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
+  container.appendChild(toast);
+  requestAnimationFrame(() => { requestAnimationFrame(() => toast.classList.add('show')); });
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 500);
+  }, 3500);
+}
+
+/* ================================================================
+   FORM HELPERS
+================================================================ */
+function clearFormErrors(formId) {
+  document.getElementById(formId).querySelectorAll('.form-group').forEach(fg => fg.classList.remove('error'));
+}
+
+['b-retreat', 'b-date', 'b-people'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('change', updateBookingSummary);
+});
+
+/* ================================================================
+   PARALLAX ON SCROLL
+================================================================ */
+window.addEventListener('scroll', () => {
+  const sy = window.scrollY;
+  const heroBg = document.querySelector('.hero-bg');
+  if (heroBg) heroBg.style.transform = `translateY(${sy * 0.4}px)`;
+}, { passive: true });
+
+/* ================================================================
+   MAGNETIC BUTTONS
+================================================================ */
+document.querySelectorAll('.btn-primary, .btn-outline, .nav-cta').forEach(btn => {
+  btn.addEventListener('mousemove', (e) => {
+    const rect = btn.getBoundingClientRect();
+    const dx = (e.clientX - rect.left - rect.width / 2) * 0.3;
+    const dy = (e.clientY - rect.top - rect.height / 2) * 0.3;
+    btn.style.transform = `translate(${dx}px, ${dy}px)`;
+  });
+  btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+});
+
+/* ================================================================
+   INIT
+================================================================ */
+renderShop();
+updateCartUI();
+updateAuthUI();
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Reobserve after shop render
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+});
+</script>
+</body>
+</html>
